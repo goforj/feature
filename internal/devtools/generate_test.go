@@ -98,7 +98,7 @@ func TestGenerateNavigation(t *testing.T) {
 	if strings.Contains(readme, "{{") {
 		t.Fatal("unresolved marker")
 	}
-	if !strings.Contains(readme, "go get github.com/goforj/feature\n") || !strings.Contains(readme, `alt="Release `+releaseVersion+`"`) {
+	if !strings.Contains(readme, "go get github.com/goforj/feature\n") || !strings.Contains(readme, `alt="Version `+releaseVersion+`"`) {
 		t.Fatal("missing standard installation command or release badge")
 	}
 	quickstart := strings.SplitN(strings.SplitN(readme, "## Quick start\n", 2)[1], "\n## Available sources", 2)[0]

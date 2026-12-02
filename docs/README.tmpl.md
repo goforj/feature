@@ -8,13 +8,12 @@
   <a href="https://github.com/goforj/feature/actions/workflows/security.yml"><img src="https://github.com/goforj/feature/actions/workflows/security.yml/badge.svg?branch=main" alt="Security"></a>
   <a href="LICENSE"><img src="docs/assets/license.svg" alt="MIT license"></a>
   <a href="https://go.dev"><img src="docs/assets/go.svg" alt="Go 1.24 or newer"></a>
-  <img src="docs/assets/status.svg" alt="Release {{VERSION}}">
+  <!-- goforj:release-badges:start -->
+<img src="docs/assets/status.svg?v=version-label" alt="Version {{VERSION}}">
+  <a href="https://github.com/goforj/feature/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgoforj%2Ffeature%2Frelease-badges%2Frelease.json&amp;query=%24.count&amp;label=releases&amp;color=blue" alt="Published GitHub release count"></a>
+<!-- goforj:release-badges:end -->
   <img src="docs/assets/unit.svg" alt="Executed unit tests">
   <img src="docs/assets/coverage.svg" alt="Library unit statement coverage">
-<!-- goforj:release-badges:start -->
-  <a href="https://github.com/goforj/feature/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgoforj%2Ffeature%2Frelease-badges%2Frelease.json&amp;query=%24.count&amp;label=releases&amp;color=blue" alt="Published GitHub release count"></a>
-  <a href="https://github.com/goforj/feature/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgoforj%2Ffeature%2Frelease-badges%2Frelease.json&amp;query=%24.display&amp;label=latest&amp;color=blue" alt="Latest published release or module tag"></a>
-<!-- goforj:release-badges:end -->
 </p>
 
 <!-- goforj:navigation:start -->

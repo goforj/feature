@@ -340,7 +340,7 @@ func Generate(root string) error {
 	badges := []struct{ name, label, value, color string }{
 		{"unit", "unit tests", fmt.Sprint(evidence.PassedTests), "#4c1"},
 		{"coverage", "library coverage", "100%", "#4c1"},
-		{"status", "release", releaseVersion, "#007ec6"},
+		{"status", "version", releaseVersion, "#007ec6"},
 		{"ci", "CI", "prepared", "#777"},
 		{"security", "Security", "prepared", "#777"},
 		{"license", "license", "MIT", "#007ec6"},
