@@ -40,13 +40,23 @@
 
 ## Quick start
 
-Enable checkout for pro tenants and read typed settings through one request scope. Every typed read takes an explicit fallback:
+Enable the new checkout for pro tenants.
 
 ```go
 {{QUICKSTART}}
 ```
 
-Change the theme in the same process. New decisions adopt the update; a captured request keeps its original revision:
+### Read typed settings
+
+Continue with the same scope. Every typed read takes an explicit fallback.
+
+```go
+{{QUICKSTART_TYPED}}
+```
+
+### Keep one revision for a request
+
+Change the theme in the same process. New decisions adopt the update. A captured request keeps its original revision.
 
 ```go
 {{QUICKSTART_REFRESH}}

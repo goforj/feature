@@ -156,6 +156,10 @@ func TestGenerateFailures(t *testing.T) {
 			change(t, root, "examples/quickstart/main.go", "snippet:end quickstart-values", "snippet:end absent")
 			recordFixture(t, root)
 		}, "complete snippet"},
+		{"quickstart typed", func(t *testing.T, root string) {
+			change(t, root, "examples/quickstart/main.go", "snippet:end quickstart-typed", "snippet:end absent")
+			recordFixture(t, root)
+		}, "complete snippet"},
 		{"quickstart refresh", func(t *testing.T, root string) {
 			change(t, root, "examples/quickstart/main.go", "snippet:end quickstart-refresh", "snippet:end absent")
 			recordFixture(t, root)

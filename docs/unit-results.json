@@ -1,9 +1,9 @@
 {
-  "covered_statements": 2089,
+  "covered_statements": 2103,
   "executed_programs": 13,
-  "go_version": "go version go1.26.11 darwin/arm64",
-  "passed_tests": 450,
+  "go_version": "go version go1.27.0 darwin/arm64",
+  "passed_tests": 451,
   "scope": "all first-party runtime packages in the published root and driver modules; tooling, integration harness, and executable scaffolding are separate",
-  "source_fingerprint": "f15330cf5bec8df4b76c4c2ed3c9af0209ab3034cf2a2f7b1fa4ef832d0b27fe",
-  "statements": 2089
+  "source_fingerprint": "4fcd0a8130ef03a900b23f94e6dd69645ecac61ad71970ef959ac84a4641b832",
+  "statements": 2103
 }

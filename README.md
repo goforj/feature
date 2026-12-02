@@ -40,9 +40,10 @@
 
 ## Quick start
 
-Enable checkout for pro tenants and read typed settings through one request scope. Every typed read takes an explicit fallback:
+Enable the new checkout for pro tenants.
 
 ```go
+// Keep this flag local to the process for the demo.
 ctx := context.Background()
 document := feature.Document{
 	Schema: feature.TypedSchemaVersion,
@@ -53,10 +54,6 @@ document := feature.Document{
 				{Attributes: map[string]string{"plan": "pro"}, Value: true},
 			},
 		},
-		"theme":       {Default: "midnight"},
-		"page-size":   {Default: 50},
-		"sample-rate": {Default: 0.25},
-		"layout":      {Default: map[string]any{"columns": 3}},
 	},
 }
 source, err := feature.NewMemorySource(document)
@@ -68,6 +65,7 @@ if err != nil {
 	panic(err)
 }
 
+// Evaluate checkout for one tenant and plan.
 target := feature.Target{
 	Key:        "tenant:acme",
 	Attributes: map[string]any{"plan": "pro"},
@@ -76,6 +74,24 @@ features := feature.New(engine)
 flags := features.For(target)
 fmt.Println("New checkout:", flags.Enabled(ctx, "checkout-v2"))
 // New checkout: true
+```
+
+### Read typed settings
+
+Continue with the same scope. Every typed read takes an explicit fallback.
+
+```go
+// Add typed settings to the same document and load the updated revision.
+document.Flags["theme"] = feature.Flag{Default: "midnight"}
+document.Flags["page-size"] = feature.Flag{Default: 50}
+document.Flags["sample-rate"] = feature.Flag{Default: 0.25}
+document.Flags["layout"] = feature.Flag{Default: map[string]any{"columns": 3}}
+if err := source.Replace(document); err != nil {
+	panic(err)
+}
+if err := engine.Refresh(ctx); err != nil {
+	panic(err)
+}
 
 fmt.Println("Theme:", flags.String(ctx, "theme", "classic").Value)
 // Theme: midnight
@@ -94,7 +110,9 @@ fmt.Println("Columns:", layout.Value.Columns)
 // Columns: 3
 ```
 
-Change the theme in the same process. New decisions adopt the update; a captured request keeps its original revision:
+### Keep one revision for a request
+
+Change the theme in the same process. New decisions adopt the update. A captured request keeps its original revision.
 
 ```go
 snapshot, err := features.Snapshot()
@@ -619,6 +637,7 @@ NewMemorySource validates and copies a document without starting background work
 Open loads and validates the initial document synchronously without starting workers.
 
 ```go
+// Keep this flag local to the process for the demo.
 ctx := context.Background()
 document := feature.Document{
 	Schema: feature.TypedSchemaVersion,
@@ -629,10 +648,6 @@ document := feature.Document{
 				{Attributes: map[string]string{"plan": "pro"}, Value: true},
 			},
 		},
-		"theme":       {Default: "midnight"},
-		"page-size":   {Default: 50},
-		"sample-rate": {Default: 0.25},
-		"layout":      {Default: map[string]any{"columns": 3}},
 	},
 }
 source, err := feature.NewMemorySource(document)

@@ -11,6 +11,7 @@ import (
 // main changes a live setting while a captured request retains its original decision.
 func main() {
 	// snippet:start construction
+	// Keep this flag local to the process for the demo.
 	ctx := context.Background()
 	document := feature.Document{
 		Schema: feature.TypedSchemaVersion,
@@ -21,10 +22,6 @@ func main() {
 					{Attributes: map[string]string{"plan": "pro"}, Value: true},
 				},
 			},
-			"theme":       {Default: "midnight"},
-			"page-size":   {Default: 50},
-			"sample-rate": {Default: 0.25},
-			"layout":      {Default: map[string]any{"columns": 3}},
 		},
 	}
 	source, err := feature.NewMemorySource(document)
@@ -38,6 +35,7 @@ func main() {
 	// snippet:end construction
 
 	// snippet:start quickstart-values
+	// Evaluate checkout for one tenant and plan.
 	target := feature.Target{
 		Key:        "tenant:acme",
 		Attributes: map[string]any{"plan": "pro"},
@@ -46,6 +44,21 @@ func main() {
 	flags := features.For(target)
 	fmt.Println("New checkout:", flags.Enabled(ctx, "checkout-v2"))
 	// New checkout: true
+
+	// snippet:end quickstart-values
+
+	// snippet:start quickstart-typed
+	// Add typed settings to the same document and load the updated revision.
+	document.Flags["theme"] = feature.Flag{Default: "midnight"}
+	document.Flags["page-size"] = feature.Flag{Default: 50}
+	document.Flags["sample-rate"] = feature.Flag{Default: 0.25}
+	document.Flags["layout"] = feature.Flag{Default: map[string]any{"columns": 3}}
+	if err := source.Replace(document); err != nil {
+		panic(err)
+	}
+	if err := engine.Refresh(ctx); err != nil {
+		panic(err)
+	}
 
 	fmt.Println("Theme:", flags.String(ctx, "theme", "classic").Value)
 	// Theme: midnight
@@ -62,7 +75,7 @@ func main() {
 	layout := feature.ObjectAs(ctx, flags, "layout", layoutConfig{Columns: 1})
 	fmt.Println("Columns:", layout.Value.Columns)
 	// Columns: 3
-	// snippet:end quickstart-values
+	// snippet:end quickstart-typed
 
 	// snippet:start quickstart-refresh
 	snapshot, err := features.Snapshot()

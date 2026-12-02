@@ -319,11 +319,15 @@ func Generate(root string) error {
 	if err != nil {
 		return err
 	}
+	typed, err := Snippet(root, "quickstart", "quickstart-typed")
+	if err != nil {
+		return err
+	}
 	refresh, err := Snippet(root, "quickstart", "quickstart-refresh")
 	if err != nil {
 		return err
 	}
-	readme := strings.NewReplacer("{{VERSION}}", releaseVersion, "{{QUICKSTART}}", construction+"\n\n"+values, "{{QUICKSTART_REFRESH}}", refresh, "{{INDEX}}", strings.TrimSuffix(table.String(), "\n"), "{{EXAMPLES}}", strings.Join(examples, "\n\n")).Replace(string(template))
+	readme := strings.NewReplacer("{{VERSION}}", releaseVersion, "{{QUICKSTART}}", construction+"\n\n"+values, "{{QUICKSTART_TYPED}}", typed, "{{QUICKSTART_REFRESH}}", refresh, "{{INDEX}}", strings.TrimSuffix(table.String(), "\n"), "{{EXAMPLES}}", strings.Join(examples, "\n\n")).Replace(string(template))
 	if strings.Contains(readme, "{{") {
 		return errors.New("unresolved template marker")
 	}
