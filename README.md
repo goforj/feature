@@ -11,14 +11,12 @@
   <img src="docs/assets/status.svg" alt="Release v0.1.0">
   <img src="docs/assets/unit.svg" alt="Executed unit tests">
   <img src="docs/assets/coverage.svg" alt="Library unit statement coverage">
-</p>
-
 <!-- goforj:release-badges:start -->
-<p align="center">
   <a href="https://github.com/goforj/feature/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgoforj%2Ffeature%2Frelease-badges%2Frelease.json&amp;query=%24.count&amp;label=releases&amp;color=blue" alt="Published GitHub release count"></a>
   <a href="https://github.com/goforj/feature/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgoforj%2Ffeature%2Frelease-badges%2Frelease.json&amp;query=%24.display&amp;label=latest&amp;color=blue" alt="Latest published release or module tag"></a>
-</p>
 <!-- goforj:release-badges:end -->
+</p>
+
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="#api-index">API index</a> · <a href="docs/contract.md">Behavior contract</a></p>
 
 ## Features
