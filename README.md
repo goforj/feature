@@ -17,7 +17,14 @@
 <!-- goforj:release-badges:end -->
 </p>
 
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#api-index">API index</a> · <a href="docs/contract.md">Behavior contract</a></p>
+<!-- goforj:navigation:start -->
+<p align="center">
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#sdk-drivers">Drivers</a> ·
+  <a href="#runnable-examples">Examples</a> ·
+  <a href="#api-index">API</a>
+</p>
+<!-- goforj:navigation:end -->
 
 ## Features
 
