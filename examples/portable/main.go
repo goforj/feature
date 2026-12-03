@@ -4,22 +4,23 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/goforj/feature"
 )
 
-// main binds targeting once while retaining an explicit failure-explanation path.
-func main() {
+// run binds targeting once while retaining an explicit failure-explanation path.
+func run() error {
 	ctx := context.Background()
 	source, err := feature.NewMemorySource(feature.Document{Schema: 1, Flags: map[string]feature.Flag{
 		"checkout-v2": {Rules: []feature.Rule{{Subjects: []string{"tenant:acme"}, Value: true}}},
 	}})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	engine, err := feature.Open(ctx, source)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	// snippet:start portable
 	features := feature.New(engine)
@@ -38,9 +39,18 @@ func main() {
 	fmt.Println("Explicit fallback:", decision.Value, decision.Reason)
 	// Explicit fallback: true missing
 	// snippet:end portable
+	return nil
 }
 
 // Output:
 // Tenant checkout: true
 // Untargeted checkout: false
 // Explicit fallback: true missing
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

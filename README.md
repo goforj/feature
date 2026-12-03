@@ -57,11 +57,11 @@ document := feature.Document{
 }
 source, err := feature.NewMemorySource(document)
 if err != nil {
-	panic(err)
+	return err
 }
 engine, err := feature.Open(ctx, source)
 if err != nil {
-	panic(err)
+	return err
 }
 
 // Evaluate checkout for one tenant and plan.
@@ -86,10 +86,10 @@ document.Flags["page-size"] = feature.Flag{Default: 50}
 document.Flags["sample-rate"] = feature.Flag{Default: 0.25}
 document.Flags["layout"] = feature.Flag{Default: map[string]any{"columns": 3}}
 if err := source.Replace(document); err != nil {
-	panic(err)
+	return err
 }
 if err := engine.Refresh(ctx); err != nil {
-	panic(err)
+	return err
 }
 
 fmt.Println("Theme:", flags.String(ctx, "theme", "classic").Value)
@@ -116,15 +116,15 @@ Change the theme in the same process. New decisions adopt the update. A captured
 ```go
 snapshot, err := features.Snapshot()
 if err != nil {
-	panic(err)
+	return err
 }
 request := snapshot.For(target)
 document.Flags["theme"] = feature.Flag{Default: "sunrise"}
 if err := source.Replace(document); err != nil {
-	panic(err)
+	return err
 }
 if err := engine.Refresh(ctx); err != nil {
-	panic(err)
+	return err
 }
 fmt.Println("Live theme:", flags.String(ctx, "theme", "classic").Value)
 // Live theme: sunrise
@@ -343,7 +343,7 @@ document := feature.Document{
 if err := feature.Validate(document); err != nil {
 	var issue *feature.ValidationError
 	if !errors.As(err, &issue) {
-		panic(err)
+		return err
 	}
 	fmt.Println("Definition path:", issue.Path)
 	// Definition path: /flags/theme/default_variant
@@ -367,7 +367,7 @@ WithClock supplies evaluation time for scheduled rules and deterministic applica
 ```go
 engine, err := feature.Open(ctx, source, feature.WithClock(func() time.Time { return now }))
 if err != nil {
-	panic(err)
+	return err
 }
 target := feature.Target{Key: "tenant:acme", Attributes: map[string]any{"paid": true, "seats": 12}}
 features := feature.New(engine)
@@ -381,7 +381,7 @@ fmt.Println("Weighted experiment:", experiment.Value, experiment.Variant)
 
 snapshot, err := features.Snapshot()
 if err != nil {
-	panic(err)
+	return err
 }
 request := snapshot.For(target)
 now = start
@@ -423,19 +423,19 @@ Track submits a custom event with the scope's owned request targeting.
 ```go
 engine, err := feature.Open(ctx, source, feature.WithEventSink(sink))
 if err != nil {
-	panic(err)
+	return err
 }
 flags := feature.New(engine, feature.WithObserver(feature.ObserverFunc(func(context.Context, feature.Observation) { observations++ })))
 fmt.Println("Tracking configured:", flags.SupportsTracking())
 // Tracking configured: true
 
 if err := flags.Track(ctx, "checkout", feature.Event{}); err != nil {
-	panic(err)
+	return err
 }
 // Tracked: checkout
 
 if err := flags.For(feature.Target{Key: "tenant:acme"}).Track(ctx, "purchase", feature.Event{Attributes: map[string]any{"currency": "USD"}}); err != nil {
-	panic(err)
+	return err
 }
 // Tracked: purchase
 
@@ -444,7 +444,7 @@ fmt.Println("Observed operations:", observations)
 
 subscription, err := engine.Subscribe()
 if err != nil {
-	panic(err)
+	return err
 }
 defer subscription.Close()
 <-subscription.Changes
@@ -461,19 +461,19 @@ Subscribe captures current health and future changes without starting a goroutin
 ```go
 engine, err := feature.Open(ctx, source, feature.WithEventSink(sink))
 if err != nil {
-	panic(err)
+	return err
 }
 flags := feature.New(engine, feature.WithObserver(feature.ObserverFunc(func(context.Context, feature.Observation) { observations++ })))
 fmt.Println("Tracking configured:", flags.SupportsTracking())
 // Tracking configured: true
 
 if err := flags.Track(ctx, "checkout", feature.Event{}); err != nil {
-	panic(err)
+	return err
 }
 // Tracked: checkout
 
 if err := flags.For(feature.Target{Key: "tenant:acme"}).Track(ctx, "purchase", feature.Event{Attributes: map[string]any{"currency": "USD"}}); err != nil {
-	panic(err)
+	return err
 }
 // Tracked: purchase
 
@@ -482,7 +482,7 @@ fmt.Println("Observed operations:", observations)
 
 subscription, err := engine.Subscribe()
 if err != nil {
-	panic(err)
+	return err
 }
 defer subscription.Close()
 <-subscription.Changes
@@ -507,25 +507,25 @@ WithNotifier attaches a bounded, application-owned native change destination. Ca
 ```go
 source, err := feature.NewHTTPSource(feature.HTTPConfig{URL: server.URL})
 if err != nil {
-	panic(err)
+	return err
 }
 exporter, err := feature.NewHTTPExporter(feature.ExporterConfig{HTTP: feature.HTTPConfig{URL: server.URL}})
 if err != nil {
-	panic(err)
+	return err
 }
 engine, err := feature.Open(ctx, source, feature.WithNotifier(exporter), feature.WithEventSink(exporter))
 if err != nil {
-	panic(err)
+	return err
 }
 flags := feature.New(engine, feature.WithObserver(exporter))
 fmt.Println("Remote theme:", flags.String(ctx, "theme", "classic").Value)
 // Remote theme: blue
 
 if err := flags.Track(ctx, "checkout", feature.Event{}); err != nil {
-	panic(err)
+	return err
 }
 if err := exporter.LastError(); err != nil {
-	panic(err)
+	return err
 }
 fmt.Println("Accepted events:", accepted.Load())
 // Accepted events: 4
@@ -558,7 +558,7 @@ owned, err := launchdarklyfeature.Open(ctx, launchdarklyfeature.Config{
 	SDKKey: "offline-example", SDKConfig: config,
 })
 if err != nil {
-	panic(err)
+	return err
 }
 defer owned.Close()
 checkout := feature.New(owned).For(feature.Target{Key: "tenant:acme"})
@@ -577,7 +577,7 @@ Open owns an isolated API, waits for provider initialization, and starts no glob
 ```go
 owned, err := openfeaturefeature.Open(ctx, provider)
 if err != nil {
-	panic(err)
+	return err
 }
 defer owned.Close()
 checkout := feature.New(owned).For(feature.Target{
@@ -612,12 +612,12 @@ provider := openfeaturefeature.NewProvider(engine)
 api := isolated.NewAPI()
 defer api.Shutdown(ctx)
 if err := api.SetProviderAndWait(ctx, provider); err != nil {
-	panic(err)
+	return err
 }
 sdk := api.NewClient()
 theme, err := sdk.StringValue(ctx, "theme", "classic", openfeature.NewTargetlessEvaluationContext(nil))
 if err != nil {
-	panic(err)
+	return err
 }
 fmt.Println("OpenFeature theme:", theme)
 // OpenFeature theme: blue
@@ -651,11 +651,11 @@ document := feature.Document{
 }
 source, err := feature.NewMemorySource(document)
 if err != nil {
-	panic(err)
+	return err
 }
 engine, err := feature.Open(ctx, source)
 if err != nil {
-	panic(err)
+	return err
 }
 ```
 
@@ -696,7 +696,7 @@ Snapshot captures native definitions and evaluation time while preserving observ
 ```go
 view, err := features.Snapshot()
 if err != nil {
-	panic(err)
+	return err
 }
 fmt.Println("Captured checkout:", view.Enabled(ctx, "checkout-v2"))
 // Captured checkout: false
@@ -725,7 +725,7 @@ document, err := feature.Decode([]byte(`{
   }
  }`))
 if err != nil {
-	panic(err)
+	return err
 }
 ```
 
@@ -738,7 +738,7 @@ NewFileSource captures a path without accessing the filesystem. Use a stable abs
 ```go
 engine, err := feature.Open(ctx, feature.NewFileSource(path))
 if err != nil {
-	panic(err)
+	return err
 }
 features := feature.New(engine)
 ```
@@ -756,7 +756,7 @@ if err := source.Replace(feature.Document{
 	Schema: feature.SchemaVersion,
 	Flags:  map[string]feature.Flag{"checkout-v2": {Default: true}},
 }); err != nil {
-	panic(err)
+	return err
 }
 // Existing clients adopt replacements on their next refresh.
 ```
@@ -770,13 +770,13 @@ Refresh serializes loads and atomically publishes only complete valid documents.
 ```go
 next := path + ".next"
 if err := os.WriteFile(next, []byte(`{"schema":1,"flags":{"checkout-v2":{"default":true}}}`), 0600); err != nil {
-	panic(err)
+	return err
 }
 if err := os.Rename(next, path); err != nil {
-	panic(err)
+	return err
 }
 if err := engine.Refresh(ctx); err != nil {
-	panic(err)
+	return err
 }
 fmt.Println("Current checkout:", features.Enabled(ctx, "checkout-v2"))
 // Current checkout: true

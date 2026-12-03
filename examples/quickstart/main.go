@@ -4,12 +4,13 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/goforj/feature"
 )
 
-// main changes a live setting while a captured request retains its original decision.
-func main() {
+// run changes a live setting while a captured request retains its original decision.
+func run() error {
 	// snippet:start construction
 	// Keep this flag local to the process for the demo.
 	ctx := context.Background()
@@ -26,11 +27,11 @@ func main() {
 	}
 	source, err := feature.NewMemorySource(document)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	engine, err := feature.Open(ctx, source)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	// snippet:end construction
 
@@ -54,10 +55,10 @@ func main() {
 	document.Flags["sample-rate"] = feature.Flag{Default: 0.25}
 	document.Flags["layout"] = feature.Flag{Default: map[string]any{"columns": 3}}
 	if err := source.Replace(document); err != nil {
-		panic(err)
+		return err
 	}
 	if err := engine.Refresh(ctx); err != nil {
-		panic(err)
+		return err
 	}
 
 	fmt.Println("Theme:", flags.String(ctx, "theme", "classic").Value)
@@ -80,15 +81,15 @@ func main() {
 	// snippet:start quickstart-refresh
 	snapshot, err := features.Snapshot()
 	if err != nil {
-		panic(err)
+		return err
 	}
 	request := snapshot.For(target)
 	document.Flags["theme"] = feature.Flag{Default: "sunrise"}
 	if err := source.Replace(document); err != nil {
-		panic(err)
+		return err
 	}
 	if err := engine.Refresh(ctx); err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("Live theme:", flags.String(ctx, "theme", "classic").Value)
 	// Live theme: sunrise
@@ -108,6 +109,7 @@ func main() {
 	fmt.Println("Unknown feature:", decision.Value, decision.Reason)
 	// Unknown feature: false missing
 	// snippet:end evaluate
+	return nil
 }
 
 // Output:
@@ -120,3 +122,11 @@ func main() {
 // Captured request theme: midnight
 // Native checkout: true
 // Unknown feature: false missing
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

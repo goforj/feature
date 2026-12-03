@@ -4,13 +4,14 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 	"time"
 
 	"github.com/goforj/feature"
 )
 
-// main binds evaluation time without introducing another refresh or scheduling worker.
-func main() {
+// run binds evaluation time without introducing another refresh or scheduling worker.
+func run() error {
 	ctx := context.Background()
 	start := time.Date(2026, 11, 1, 0, 0, 0, 0, time.UTC)
 	end := start.Add(time.Hour)
@@ -55,12 +56,12 @@ func main() {
 	}}
 	source, err := feature.NewMemorySource(document)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	// snippet:start native-rules
 	engine, err := feature.Open(ctx, source, feature.WithClock(func() time.Time { return now }))
 	if err != nil {
-		panic(err)
+		return err
 	}
 	target := feature.Target{Key: "tenant:acme", Attributes: map[string]any{"paid": true, "seats": 12}}
 	features := feature.New(engine)
@@ -74,7 +75,7 @@ func main() {
 
 	snapshot, err := features.Snapshot()
 	if err != nil {
-		panic(err)
+		return err
 	}
 	request := snapshot.For(target)
 	now = start
@@ -88,6 +89,7 @@ func main() {
 	fmt.Println("Captured request launch:", request.Enabled(ctx, "launch"))
 	// Captured request launch: false
 	// snippet:end native-rules
+	return nil
 }
 
 // Output:
@@ -96,3 +98,11 @@ func main() {
 // Scheduled launch: true
 // Rollout at completion: true
 // Captured request launch: false
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

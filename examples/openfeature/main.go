@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/goforj/feature"
 	"github.com/goforj/feature/driver/openfeaturefeature"
@@ -11,8 +12,8 @@ import (
 	"github.com/open-feature/go-sdk/openfeature/memprovider"
 )
 
-// main leaves provider choice outside application decisions and makes lifecycle ownership explicit.
-func main() {
+// run leaves provider choice outside application decisions and makes lifecycle ownership explicit.
+func run() error {
 	ctx := context.Background()
 	definitions := map[string]memprovider.InMemoryFlag{
 		"checkout-v2": {Key: "checkout-v2", State: memprovider.Enabled, DefaultVariant: "on", Variants: map[string]any{"on": true}},
@@ -22,7 +23,7 @@ func main() {
 	// snippet:start openfeature-owned
 	owned, err := openfeaturefeature.Open(ctx, provider)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer owned.Close()
 	checkout := feature.New(owned).For(feature.Target{
@@ -34,7 +35,7 @@ func main() {
 	api := isolated.NewAPI()
 	defer api.Shutdown(ctx)
 	if err := api.SetProviderAndWait(ctx, memprovider.NewInMemoryProvider(definitions)); err != nil {
-		panic(err)
+		return err
 	}
 	sdk := api.NewClient()
 	// snippet:start openfeature-borrowed
@@ -44,8 +45,17 @@ func main() {
 	fmt.Println("Borrowed checkout:", flags.Enabled(ctx, "checkout-v2"))
 	// Borrowed checkout: true
 	// snippet:end openfeature-borrowed
+	return nil
 }
 
 // Output:
 // Owned checkout: true
 // Borrowed checkout: true
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

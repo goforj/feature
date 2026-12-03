@@ -5,21 +5,22 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"time"
 
 	"github.com/goforj/feature"
 )
 
-// main waits for a live update and joins its refresh goroutine before exiting.
-func main() {
+// run waits for a live update and joins its refresh goroutine before exiting.
+func run() error {
 	ctx := context.Background()
 	source, err := feature.NewMemorySource(feature.Document{Schema: 1, Flags: map[string]feature.Flag{}})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	engine, err := feature.Open(ctx, source)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	features := feature.New(engine)
 	// snippet:start run
@@ -34,7 +35,7 @@ func main() {
 		Schema: feature.SchemaVersion,
 		Flags:  map[string]feature.Flag{"checkout-v2": {Default: true}},
 	}); err != nil {
-		panic(err)
+		return err
 	}
 	// Existing clients adopt replacements on their next refresh.
 	// snippet:end replace
@@ -46,7 +47,7 @@ func main() {
 	for !features.Enabled(ctx, "checkout-v2") {
 		select {
 		case <-deadline.C:
-			panic("refresh did not converge")
+			return errors.New("refresh did not converge")
 		case <-tick.C:
 		}
 	}
@@ -54,12 +55,21 @@ func main() {
 	// Live checkout: true
 	cancel()
 	if err := <-done; !errors.Is(err, context.Canceled) {
-		panic(err)
+		return fmt.Errorf("refresh loop stopped without cancellation: %v", err)
 	}
 	fmt.Println("Refresh loop stopped")
 	// Refresh loop stopped
+	return nil
 }
 
 // Output:
 // Live checkout: true
 // Refresh loop stopped
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

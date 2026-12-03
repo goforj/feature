@@ -4,12 +4,13 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/goforj/feature"
 )
 
-// main keeps typed configuration behind the same injected feature client.
-func main() {
+// run keeps typed configuration behind the same injected feature client.
+func run() error {
 	ctx := context.Background()
 	document := feature.Document{Schema: feature.TypedSchemaVersion, Flags: map[string]feature.Flag{
 		"theme":       {Default: "classic"},
@@ -20,19 +21,19 @@ func main() {
 	}}
 	encoded, err := feature.Encode(document)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	document, err = feature.Decode(encoded)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	source, err := feature.NewMemorySource(document)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	engine, err := feature.Open(ctx, source)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	flags := feature.New(engine)
 	// snippet:start typed-values
@@ -65,6 +66,7 @@ func main() {
 	fmt.Println("Typed menu:", menu.Value)
 	// Typed menu: [home billing]
 	// snippet:end typed-decoding
+	return nil
 }
 
 // Output:
@@ -75,3 +77,11 @@ func main() {
 // Menu: [home billing]
 // Typed columns: 2
 // Typed menu: [home billing]
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

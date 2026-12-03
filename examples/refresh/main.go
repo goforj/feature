@@ -10,22 +10,22 @@ import (
 	"github.com/goforj/feature"
 )
 
-// main adopts a new document while preserving an earlier request's view.
-func main() {
+// run adopts a new document while preserving an earlier request's view.
+func run() error {
 	ctx := context.Background()
 	dir, err := os.MkdirTemp("", "feature-example-")
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer os.RemoveAll(dir)
 	path := filepath.Join(dir, "flags.json")
 	if err := os.WriteFile(path, []byte(`{"schema":1,"flags":{"checkout-v2":{"default":false}}}`), 0600); err != nil {
-		panic(err)
+		return err
 	}
 	// snippet:start file
 	engine, err := feature.Open(ctx, feature.NewFileSource(path))
 	if err != nil {
-		panic(err)
+		return err
 	}
 	features := feature.New(engine)
 	// snippet:end file
@@ -33,7 +33,7 @@ func main() {
 	// snippet:start snapshot
 	view, err := features.Snapshot()
 	if err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("Captured checkout:", view.Enabled(ctx, "checkout-v2"))
 	// Captured checkout: false
@@ -42,13 +42,13 @@ func main() {
 	// snippet:start refresh
 	next := path + ".next"
 	if err := os.WriteFile(next, []byte(`{"schema":1,"flags":{"checkout-v2":{"default":true}}}`), 0600); err != nil {
-		panic(err)
+		return err
 	}
 	if err := os.Rename(next, path); err != nil {
-		panic(err)
+		return err
 	}
 	if err := engine.Refresh(ctx); err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("Current checkout:", features.Enabled(ctx, "checkout-v2"))
 	// Current checkout: true
@@ -62,6 +62,7 @@ func main() {
 	fmt.Println("Refresh healthy:", status.LastError == nil && !status.LastSuccess.IsZero())
 	// Refresh healthy: true
 	// snippet:end status
+	return nil
 }
 
 // Output:
@@ -69,3 +70,11 @@ func main() {
 // Current checkout: true
 // Captured checkout: false
 // Refresh healthy: true
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

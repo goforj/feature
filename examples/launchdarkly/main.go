@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 	"time"
 
 	"github.com/goforj/feature"
@@ -13,8 +14,8 @@ import (
 	"github.com/launchdarkly/go-server-sdk/v7/testhelpers/ldtestdata"
 )
 
-// main keeps provider configuration at startup while application checks use the portable API.
-func main() {
+// run keeps provider configuration at startup while application checks use the portable API.
+func run() error {
 	ctx := context.Background()
 	data := ldtestdata.DataSource()
 	data.Update(data.Flag("checkout-v2").BooleanFlag().VariationForUser("tenant:acme", true).FallthroughVariation(false))
@@ -22,7 +23,7 @@ func main() {
 	config := ldclient.Config{DataSource: data, Events: ldcomponents.NoEvents(), Logging: ldcomponents.NoLogging()}
 	sdk, err := ldclient.MakeCustomClient("offline-example", config, time.Second)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer sdk.Close()
 	// snippet:start launchdarkly-borrowed
@@ -37,15 +38,24 @@ func main() {
 		SDKKey: "offline-example", SDKConfig: config,
 	})
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer owned.Close()
 	checkout := feature.New(owned).For(feature.Target{Key: "tenant:acme"})
 	fmt.Println("Owned checkout:", checkout.Enabled(ctx, "checkout-v2"))
 	// Owned checkout: true
 	// snippet:end launchdarkly-owned
+	return nil
 }
 
 // Output:
 // Borrowed checkout: true
 // Owned checkout: true
+
+// main reports errors after the example releases its resources.
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
