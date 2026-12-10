@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // run binds evaluation time without introducing another refresh or scheduling worker.

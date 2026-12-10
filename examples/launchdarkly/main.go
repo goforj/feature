@@ -7,8 +7,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/goforj/feature"
-	"github.com/goforj/feature/driver/launchdarklyfeature"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/launchdarklyfeature"
 	"github.com/launchdarkly/go-server-sdk/v7"
 	"github.com/launchdarkly/go-server-sdk/v7/ldcomponents"
 	"github.com/launchdarkly/go-server-sdk/v7/testhelpers/ldtestdata"

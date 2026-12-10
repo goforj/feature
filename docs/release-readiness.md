@@ -6,9 +6,9 @@ The [public v0.1.0 release](https://github.com/goforj/feature/releases/tag/v0.1.
 
 | Module | Tag | Minimum Go | Publication |
 | :--- | :--- | :--- | :--- |
-| github.com/goforj/feature | v0.1.0 | 1.24 | Public proxy and checksum verified |
-| github.com/goforj/feature/driver/launchdarklyfeature | driver/launchdarklyfeature/v0.1.0 | 1.25 | Public proxy and checksum verified |
-| github.com/goforj/feature/driver/openfeaturefeature | driver/openfeaturefeature/v0.1.0 | 1.26 | Public proxy and checksum verified |
+| goforj.dev/feature | v0.1.0 | 1.24 | Public proxy and checksum verified |
+| goforj.dev/feature/driver/launchdarklyfeature | driver/launchdarklyfeature/v0.1.0 | 1.25 | Public proxy and checksum verified |
+| goforj.dev/feature/driver/openfeaturefeature | driver/openfeaturefeature/v0.1.0 | 1.26 | Public proxy and checksum verified |
 
 The examples and integration modules are tooling and receive no release tags. Both drivers require root v0.1.0. Intentional relative development replacements remain in the repository; none were used by public consumers. Public module ZIPs include their licenses. Existing tags must never be moved.
 

@@ -144,7 +144,7 @@ func TestIntegration(root string, record bool, output io.Writer) error {
 		name += "-focused"
 	}
 	arguments := []string{"test", "-tags=integration", "-race", "-timeout=5m", "-count=1", "-json", "-covermode=atomic",
-		"-coverpkg=github.com/goforj/feature,github.com/goforj/feature/driver/launchdarklyfeature,github.com/goforj/feature/driver/openfeaturefeature",
+		"-coverpkg=goforj.dev/feature,goforj.dev/feature/driver/launchdarklyfeature,goforj.dev/feature/driver/openfeaturefeature",
 		"-coverprofile=" + filepath.Join(artifacts, name+".cover")}
 	if filter != "" {
 		arguments = append(arguments, "-run="+filter)

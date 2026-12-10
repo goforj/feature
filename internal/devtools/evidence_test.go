@@ -26,7 +26,7 @@ func TestChange(t *testing.T) {
  if !Enabled() { t.Fatal("expected the original compiled behavior") }
  if err := os.WriteFile("feature.go", []byte(%q), 0600); err != nil { t.Fatal(err) }
  binary := filepath.Join(t.TempDir(), "example")
- build := exec.Command("go", "build", "-cover", "-coverpkg=github.com/goforj/feature/...", "-o", binary, "./examples/check")
+ build := exec.Command("go", "build", "-cover", "-coverpkg=goforj.dev/feature/...", "-o", binary, "./examples/check")
  if output, err := build.CombinedOutput(); err != nil { t.Fatalf("build: %%v %%s",err,output) }
  run := exec.Command(binary)
  run.Env = append(os.Environ(), "GOCOVERDIR="+os.Getenv("FEATURE_EXAMPLE_COVERAGE_DIR"))
@@ -35,11 +35,11 @@ func TestChange(t *testing.T) {
 
 `, after)
 	files := map[string]string{
-		"go.mod":                      "module github.com/goforj/feature\n\ngo 1.24.0\n",
+		"go.mod":                      "module goforj.dev/feature\n\ngo 1.24.0\n",
 		"feature.go":                  before,
 		"feature_test.go":             testSource,
 		"scripts/module-manifest.txt": "published .\n",
-		"examples/check/main.go":      "// Command check supplies real subprocess coverage.\npackage main\nimport(\"fmt\";\"github.com/goforj/feature\")\n// main executes the newly compiled runtime.\nfunc main(){fmt.Println(feature.Enabled())}\n",
+		"examples/check/main.go":      "// Command check supplies real subprocess coverage.\npackage main\nimport(\"fmt\";\"goforj.dev/feature\")\n// main executes the newly compiled runtime.\nfunc main(){fmt.Println(feature.Enabled())}\n",
 	}
 	for name, data := range files {
 		path := filepath.Join(root, name)
@@ -67,11 +67,11 @@ func TestIntegrationRejectsConcurrentSourceChanges(t *testing.T) {
 	t.Setenv("INTEGRATION_RUN", "^TestMutation$")
 	root := t.TempDir()
 	files := map[string]string{
-		"go.mod":                      "module github.com/goforj/feature\n\ngo 1.24.0\n",
+		"go.mod":                      "module goforj.dev/feature\n\ngo 1.24.0\n",
 		"feature.go":                  "package feature\n",
 		"examples/check/main.go":      "package main\nfunc main() {}\n",
 		"scripts/module-manifest.txt": "published .\ntooling integration\n",
-		"integration/go.mod":          "module github.com/goforj/feature/integration\n\ngo 1.24.0\n",
+		"integration/go.mod":          "module goforj.dev/feature/integration\n\ngo 1.24.0\n",
 		"integration/mutation_test.go": `package integration
 import("os";"testing")
 // TestMutation changes an input only after the integration process starts.

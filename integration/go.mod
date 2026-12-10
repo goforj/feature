@@ -1,11 +1,11 @@
-module github.com/goforj/feature/integration
+module goforj.dev/feature/integration
 
 go 1.26.0
 
 require (
-	github.com/goforj/feature v0.1.0
-	github.com/goforj/feature/driver/launchdarklyfeature v0.1.0
-	github.com/goforj/feature/driver/openfeaturefeature v0.1.0
+	goforj.dev/feature v0.2.0
+	goforj.dev/feature/driver/launchdarklyfeature v0.2.0
+	goforj.dev/feature/driver/openfeaturefeature v0.2.0
 	github.com/launchdarkly/go-sdk-common/v3 v3.6.0
 	github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.2.0
 	github.com/launchdarkly/go-server-sdk/v7 v7.22.0
@@ -93,8 +93,8 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 )
 
-replace github.com/goforj/feature => ..
+replace goforj.dev/feature => ..
 
-replace github.com/goforj/feature/driver/launchdarklyfeature => ../driver/launchdarklyfeature
+replace goforj.dev/feature/driver/launchdarklyfeature => ../driver/launchdarklyfeature
 
-replace github.com/goforj/feature/driver/openfeaturefeature => ../driver/openfeaturefeature
+replace goforj.dev/feature/driver/openfeaturefeature => ../driver/openfeaturefeature

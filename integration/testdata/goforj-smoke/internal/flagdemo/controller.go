@@ -3,7 +3,7 @@ package flagdemo
 import (
 	"net/http"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 	"github.com/goforj/web"
 )
 

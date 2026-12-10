@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/feature"
-	"github.com/goforj/feature/driver/openfeaturefeature"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/openfeaturefeature"
 	"github.com/open-feature/go-sdk/openfeature"
 	"github.com/open-feature/go-sdk/openfeature/isolated"
 )

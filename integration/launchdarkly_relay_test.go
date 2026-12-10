@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/feature"
-	"github.com/goforj/feature/driver/launchdarklyfeature"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/launchdarklyfeature"
 	"github.com/launchdarkly/go-sdk-common/v3/ldvalue"
 	"github.com/launchdarkly/go-server-sdk-evaluation/v3/ldbuilders"
 	"github.com/launchdarkly/go-server-sdk-evaluation/v3/ldmodel"

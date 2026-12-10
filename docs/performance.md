@@ -20,7 +20,7 @@ The cache normalizes each distinct structured attribute once for one evaluation.
 
 The exact [external harness](bench/production-performance_test.go.txt), [fresh baseline output](bench/production-baseline.txt), and [cache output](bench/production-comparison-cache.txt) are retained. The baseline checkout was extracted with `git archive`; the cache implementation was measured from the working tree. Regex changes during the audit affected document validation outside the timed loop, not these matching paths.
 
-Copy the harness into a disposable module as `performance_test.go`, require `github.com/goforj/feature v0.0.0`, and replace that module with the checkout being measured. Use Go 1.27.4 to reproduce the recorded toolchain:
+Copy the harness into a disposable module as `performance_test.go`, require `goforj.dev/feature v0.0.0`, and replace that module with the checkout being measured. Use Go 1.27.4 to reproduce the recorded toolchain:
 
 ```sh
 go test -run '^$' -bench '^(BenchmarkReads|BenchmarkConditions)$' \

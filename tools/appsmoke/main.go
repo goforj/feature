@@ -121,7 +121,7 @@ func run() error {
 	if err := copyFixture(fixture, project); err != nil {
 		return err
 	}
-	if _, err := command("go", "get", "github.com/goforj/feature@"+*version); err != nil {
+	if _, err := command("go", "get", "goforj.dev/feature@"+*version); err != nil {
 		return err
 	}
 	if _, err := command(binary, "render"); err != nil {
@@ -151,7 +151,7 @@ func run() error {
 		if module.Replace != nil {
 			return fmt.Errorf("smoke selected a replacement for %s", module.Path)
 		}
-		if module.Path == "github.com/goforj/feature" {
+		if module.Path == "goforj.dev/feature" {
 			selectedFeature = module.Version
 		}
 	}

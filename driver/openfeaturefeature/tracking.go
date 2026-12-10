@@ -4,7 +4,7 @@ import (
 	"context"
 	"unicode/utf8"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 	"github.com/open-feature/go-sdk/openfeature"
 )
 

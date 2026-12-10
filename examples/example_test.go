@@ -45,7 +45,7 @@ func TestPrograms(t *testing.T) {
 			}
 			coverage := os.Getenv("FEATURE_EXAMPLE_COVERAGE_DIR")
 			if coverage != "" {
-				args = append(args, "-cover", "-coverpkg=github.com/goforj/feature/...")
+				args = append(args, "-cover", "-coverpkg=goforj.dev/feature/...")
 			}
 			args = append(args, "./"+filepath.Dir(filename))
 			cmd := exec.CommandContext(ctx, "go", args...)

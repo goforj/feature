@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // run changes a live setting while a captured request retains its original decision.

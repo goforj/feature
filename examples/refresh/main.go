@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // run adopts a new document while preserving an earlier request's view.

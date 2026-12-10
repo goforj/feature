@@ -15,7 +15,7 @@ String, Int, Float, and Object provide typed decisions through the same scoped c
 Install the independently versioned module:
 
 ```sh
-go get github.com/goforj/feature/driver/launchdarklyfeature
+go get goforj.dev/feature/driver/launchdarklyfeature
 ```
 
 Run from the repository checkout:

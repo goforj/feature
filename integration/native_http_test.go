@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/feature"
-	"github.com/goforj/feature/driver/openfeaturefeature"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/openfeaturefeature"
 )
 
 // TestNativeHTTPModelWorkflow combines real HTTP configuration, typed models, SDK use, and webhook delivery.

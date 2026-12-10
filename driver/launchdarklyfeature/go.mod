@@ -1,9 +1,9 @@
-module github.com/goforj/feature/driver/launchdarklyfeature
+module goforj.dev/feature/driver/launchdarklyfeature
 
 go 1.25.0
 
 require (
-	github.com/goforj/feature v0.1.0
+	goforj.dev/feature v0.2.0
 	github.com/launchdarkly/go-sdk-common/v3 v3.6.0
 	github.com/launchdarkly/go-server-sdk/v7 v7.22.0
 )
@@ -23,4 +23,4 @@ require (
 	golang.org/x/sync v0.8.0 // indirect
 )
 
-replace github.com/goforj/feature => ../..
+replace goforj.dev/feature => ../..

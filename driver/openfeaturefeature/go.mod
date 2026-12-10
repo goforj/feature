@@ -1,12 +1,12 @@
-module github.com/goforj/feature/driver/openfeaturefeature
+module goforj.dev/feature/driver/openfeaturefeature
 
 go 1.26.0
 
 require (
-	github.com/goforj/feature v0.1.0
+	goforj.dev/feature v0.2.0
 	github.com/open-feature/go-sdk v1.20.0
 )
 
 require go.uber.org/mock v0.6.0 // indirect
 
-replace github.com/goforj/feature => ../..
+replace goforj.dev/feature => ../..

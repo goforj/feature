@@ -98,7 +98,7 @@ func TestGenerateNavigation(t *testing.T) {
 	if strings.Contains(readme, "{{") {
 		t.Fatal("unresolved marker")
 	}
-	if !strings.Contains(readme, "go get github.com/goforj/feature\n") || !strings.Contains(readme, `alt="Version `+releaseVersion+`"`) {
+	if !strings.Contains(readme, "go get goforj.dev/feature\n") || !strings.Contains(readme, `alt="Version `+releaseVersion+`"`) {
 		t.Fatal("missing standard installation command or release badge")
 	}
 	quickstart := strings.SplitN(strings.SplitN(readme, "## Quick start\n", 2)[1], "\n## Available sources", 2)[0]
@@ -239,16 +239,16 @@ func TestBadgeEscapesMetadata(t *testing.T) {
 
 // TestMergeCoverage requires exact block identity and preserves subprocess coverage.
 func TestMergeCoverage(t *testing.T) {
-	a := []byte("mode: set\ngithub.com/goforj/feature/a.go:1.1,2.1 2 0\n")
-	b := []byte("mode: set\ngithub.com/goforj/feature/a.go:1.1,2.1 2 1\ngithub.com/goforj/feature/examples/main.go:1.1,2.1 9 0\n")
+	a := []byte("mode: set\ngoforj.dev/feature/a.go:1.1,2.1 2 0\n")
+	b := []byte("mode: set\ngoforj.dev/feature/a.go:1.1,2.1 2 1\ngoforj.dev/feature/examples/main.go:1.1,2.1 9 0\n")
 	profile, total, covered, err := MergeCoverage(a, b)
 	if err != nil || total != 2 || covered != 2 || !strings.Contains(string(profile), "2 1") {
 		t.Fatal(string(profile), total, covered, err)
 	}
-	if _, total, covered, err := MergeCoverage(a, []byte("mode: set\ngithub.com/goforj/feature/searchtest/helper.go:1.1,2.1 3 0\n")); err != nil || total != 5 || covered != 0 {
+	if _, total, covered, err := MergeCoverage(a, []byte("mode: set\ngoforj.dev/feature/searchtest/helper.go:1.1,2.1 3 0\n")); err != nil || total != 5 || covered != 0 {
 		t.Fatal("unclassified packages must not disappear from coverage", total, covered, err)
 	}
-	for _, bad := range []string{"", "mode: count\n", "mode: set\nbad\n", "mode: set\ngithub.com/goforj/feature/a.go:1.1,2.1 -1 0\n", "mode: set\ngithub.com/goforj/feature/a.go:1.1,2.1 bad 0\n", "mode: set\ngithub.com/goforj/feature/a.go:1.1,2.1 3 1\n"} {
+	for _, bad := range []string{"", "mode: count\n", "mode: set\nbad\n", "mode: set\ngoforj.dev/feature/a.go:1.1,2.1 -1 0\n", "mode: set\ngoforj.dev/feature/a.go:1.1,2.1 bad 0\n", "mode: set\ngoforj.dev/feature/a.go:1.1,2.1 3 1\n"} {
 		if _, _, _, err := MergeCoverage(a, []byte(bad)); err == nil {
 			t.Fatal("accepted invalid coverage", bad)
 		}

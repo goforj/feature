@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/feature"
-	"github.com/goforj/feature/driver/openfeaturefeature"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/openfeaturefeature"
 	"github.com/open-feature/go-sdk-contrib/providers/go-feature-flag/pkg"
 )
 

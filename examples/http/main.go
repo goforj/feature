@@ -9,7 +9,7 @@ import (
 	"os"
 	"sync/atomic"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // run uses a disposable endpoint so the complete program runs without a hosted account.

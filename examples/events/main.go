@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // run leaves event delivery and metric-label selection under application control.

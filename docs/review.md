@@ -167,9 +167,9 @@ At the original prepublication review there were no release tags or scripts. The
 
 | Module | Tag shape |
 | :--- | :--- |
-| github.com/goforj/feature | vX.Y.Z |
-| github.com/goforj/feature/driver/launchdarklyfeature | driver/launchdarklyfeature/vX.Y.Z |
-| github.com/goforj/feature/driver/openfeaturefeature | driver/openfeaturefeature/vX.Y.Z |
+| goforj.dev/feature | vX.Y.Z |
+| goforj.dev/feature/driver/launchdarklyfeature | driver/launchdarklyfeature/vX.Y.Z |
+| goforj.dev/feature/driver/openfeaturefeature | driver/openfeaturefeature/vX.Y.Z |
 
 A root tag does not publish either driver. Before a versioned release, select intended root requirements for each driver, preserve development replacements, and repeat independent and combined consumer tests with GOWORK=off and no replacements against actual published versions. Fresh private Git consumers passed against the reviewed runtime commit, including a real OpenFeature provider shutdown-error regression also retained in the unit suite. Exact versions and toolchains are recorded in [verification](verification.md). Those original pending gates are tracked in the current [roadmap](roadmap.md) and [release record](release-readiness.md); subsequent public-source and real-App checks are recorded there.
 

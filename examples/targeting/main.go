@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // run enables a checkout experiment for a stable subset of pro tenants.

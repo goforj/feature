@@ -44,7 +44,7 @@ Four independent consumers installed the expanded library outside the checkout u
 
 The native consumer checked typed values, encoding/decoding, conditions, named variants, captured time, refresh, snapshots, and custom tracking. The LaunchDarkly consumer used the actual SDK test-data source for all four additional value types and event submission. The OpenFeature consumer used the ordinary SDK with the native provider, including an integer beyond float64's exact range, tracking, and borrowed-engine ownership. The combined consumer exercised all three workflows together. Adapter-only consumers selected their declared root requirement without forcing an upgrade.
 
-Selected module metadata contained no replacements. Public dependencies used normal checksum verification; the private first-party repository used authenticated Git and `GOPRIVATE=github.com/goforj/feature`. These checks establish installation under the current private Git access model, not public-proxy availability or a versioned release. The eventual release must repeat installation against its independently published module versions.
+Selected module metadata contained no replacements. Public dependencies used normal checksum verification; the private first-party repository used authenticated Git and `GOPRIVATE=goforj.dev/feature`. These checks establish installation under the current private Git access model, not public-proxy availability or a versioned release. The eventual release must repeat installation against its independently published module versions.
 
 ## Historical clean Git consumers
 
@@ -57,7 +57,7 @@ These checks apply to the earlier boolean candidate. Independent consumers insta
 | OpenFeature only | Go 1.26.0 | Adapter's declared `331a16e2f707` requirement |
 | Native and both drivers | Go 1.27.4 | Candidate commit |
 
-The adapter-only checks did not force-upgrade the root, so they also validate each adapter's declared minimum root requirement. Selected module metadata contained no replacements. Public dependencies used normal checksum verification. At that historical check, the first-party repository was private: installation used Git authentication and `GOPRIVATE=github.com/goforj/feature`. This does not establish public-proxy availability or a versioned release.
+The adapter-only checks did not force-upgrade the root, so they also validate each adapter's declared minimum root requirement. Selected module metadata contained no replacements. Public dependencies used normal checksum verification. At that historical check, the first-party repository was private: installation used Git authentication and `GOPRIVATE=goforj.dev/feature`. This does not establish public-proxy availability or a versioned release.
 
 ## Review findings
 

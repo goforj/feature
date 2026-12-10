@@ -3,7 +3,7 @@ package openfeaturefeature
 import (
 	"context"
 	"errors"
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 	"github.com/open-feature/go-sdk/openfeature"
 	"sync"
 	"sync/atomic"
