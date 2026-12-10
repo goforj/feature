@@ -4,8 +4,8 @@ import (
 	"context"
 	"unicode/utf8"
 
-	"github.com/goforj/feature"
 	"github.com/open-feature/go-sdk/openfeature"
+	"goforj.dev/feature"
 )
 
 // eventClient preserves SDK-managed context merging and configured tracking behavior.

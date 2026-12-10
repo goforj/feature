@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/feature/internal/devtools"
+	"goforj.dev/feature/internal/devtools"
 )
 
 // main keeps repository maintenance in the same standard-library Go toolchain as the library.

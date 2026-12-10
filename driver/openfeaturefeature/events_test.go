@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/feature"
 	"github.com/open-feature/go-sdk/openfeature"
 	"github.com/open-feature/go-sdk/openfeature/isolated"
+	"goforj.dev/feature"
 )
 
 // awaitEvent uses the native SDK callback as the synchronization boundary.

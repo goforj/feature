@@ -7,7 +7,7 @@ import(
 "strings"
 "net/http"
 "net/http/httptest"
-"github.com/goforj/feature"
+"goforj.dev/feature"
 "time"
 )
 // check fails the consumer when a contract is violated.

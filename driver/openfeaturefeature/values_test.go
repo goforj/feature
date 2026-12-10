@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/goforj/feature"
 	"github.com/open-feature/go-sdk/openfeature"
 	"github.com/open-feature/go-sdk/openfeature/isolated"
 	"github.com/open-feature/go-sdk/openfeature/memprovider"
+	"goforj.dev/feature"
 )
 
 // TestTypedSDKFailures exercises typed SDK errors and bounded adapter output.

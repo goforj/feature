@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // TestFileRefreshLifecycle exercises real atomic replacements while requests retain snapshots.

@@ -7,11 +7,11 @@ import (
 	"os"
 	"time"
 
-	"github.com/goforj/feature"
-	"github.com/goforj/feature/driver/launchdarklyfeature"
 	"github.com/launchdarkly/go-server-sdk/v7"
 	"github.com/launchdarkly/go-server-sdk/v7/ldcomponents"
 	"github.com/launchdarkly/go-server-sdk/v7/testhelpers/ldtestdata"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/launchdarklyfeature"
 )
 
 // run keeps provider configuration at startup while application checks use the portable API.

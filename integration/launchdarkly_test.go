@@ -13,8 +13,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/feature"
-	"github.com/goforj/feature/driver/launchdarklyfeature"
 	"github.com/launchdarkly/go-sdk-common/v3/ldcontext"
 	"github.com/launchdarkly/go-sdk-common/v3/ldvalue"
 	"github.com/launchdarkly/go-server-sdk-evaluation/v3/ldbuilders"
@@ -22,6 +20,8 @@ import (
 	"github.com/launchdarkly/go-server-sdk/v7/interfaces"
 	"github.com/launchdarkly/go-server-sdk/v7/ldcomponents"
 	"github.com/launchdarkly/go-server-sdk/v7/testhelpers/ldservices"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/launchdarklyfeature"
 )
 
 // TestLaunchDarklyStreamingAndEvents exercises the official SDK's actual streaming and analytics transports.

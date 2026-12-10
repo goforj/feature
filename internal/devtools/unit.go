@@ -49,7 +49,7 @@ func MergeCoverage(profiles ...[]byte) ([]byte, int, int, error) {
 				return nil, 0, 0, errors.New("invalid coverage block")
 			}
 			location := fields[0]
-			relative := strings.TrimPrefix(location, "github.com/goforj/feature/")
+			relative := strings.TrimPrefix(location, "goforj.dev/feature/")
 			filename := strings.SplitN(relative, ":", 2)[0]
 			if strings.HasPrefix(filename, "internal/devtools/") || strings.HasPrefix(filename, "tools/") || strings.HasPrefix(filename, "examples/") || strings.HasPrefix(filename, "integration/") {
 				continue
@@ -124,7 +124,7 @@ func TestUnit(root string, record bool, output io.Writer) error {
 		profile := filepath.Join(artifacts, fmt.Sprintf("unit-%d.cover", index))
 		arguments := []string{"test", "-json", "-count=1", "./..."}
 		if module.Kind == "published" {
-			arguments = []string{"test", "-json", "-count=1", "-coverpkg=github.com/goforj/feature/...", "-coverprofile=" + profile, "./..."}
+			arguments = []string{"test", "-json", "-count=1", "-coverpkg=goforj.dev/feature/...", "-coverprofile=" + profile, "./..."}
 		}
 		output, testErr := goCommand(filepath.Join(root, module.Directory), environment, arguments...)
 		events = append(events, output...)

@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // Service borrows the injected facade and owns only a test request gate.

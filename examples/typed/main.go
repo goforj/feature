@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // run keeps typed configuration behind the same injected feature client.

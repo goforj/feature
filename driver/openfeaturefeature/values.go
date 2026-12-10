@@ -2,8 +2,8 @@ package openfeaturefeature
 
 import (
 	"context"
-	"github.com/goforj/feature"
 	"github.com/open-feature/go-sdk/openfeature"
+	"goforj.dev/feature"
 )
 
 // valueClient extends borrowed boolean clients only when typed evaluation is requested.

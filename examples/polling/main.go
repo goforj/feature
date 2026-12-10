@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // run waits for a live update and joins its refresh goroutine before exiting.

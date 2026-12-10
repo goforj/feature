@@ -95,10 +95,10 @@ func run() error {
 		}
 		var requirements []string
 		if fixture.name == "native" || fixture.name == "combined" {
-			requirements = append(requirements, "github.com/goforj/feature "+*version)
+			requirements = append(requirements, "goforj.dev/feature "+*version)
 		}
 		for _, driver := range fixture.drivers {
-			requirements = append(requirements, "github.com/goforj/feature/driver/"+driver+" "+*driverVersion)
+			requirements = append(requirements, "goforj.dev/feature/driver/"+driver+" "+*driverVersion)
 		}
 		data := fmt.Sprintf("module consumer.test/%s\n\ngo %s\n\nrequire (\n%s\n)\n", fixture.name, fixture.minimum, strings.Join(requirements, "\n"))
 		if err := os.WriteFile(filepath.Join(directory, "go.mod"), []byte(data), 0644); err != nil {
@@ -150,7 +150,7 @@ func run() error {
 			if selected.Replace != nil {
 				return fmt.Errorf("%s selected a replacement for %s", fixture.name, selected.Path)
 			}
-			if selected.Path == "github.com/goforj/feature" {
+			if selected.Path == "goforj.dev/feature" {
 				expected := *version
 				if fixture.name != "native" && fixture.name != "combined" {
 					expected = *minimumRoot
@@ -160,8 +160,8 @@ func run() error {
 				}
 				found = true
 			}
-			if selected.Path == "github.com/goforj/feature" || strings.HasPrefix(selected.Path, "github.com/goforj/feature/driver/") {
-				if selected.Path != "github.com/goforj/feature" && selected.Version != *driverVersion {
+			if selected.Path == "goforj.dev/feature" || strings.HasPrefix(selected.Path, "goforj.dev/feature/driver/") {
+				if selected.Path != "goforj.dev/feature" && selected.Version != *driverVersion {
 					return fmt.Errorf("%s selected driver %s, expected %s", fixture.name, selected.Version, *driverVersion)
 				}
 				if selected.Sum == "" || selected.GoModSum == "" {

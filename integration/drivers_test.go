@@ -9,9 +9,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/feature"
-	"github.com/goforj/feature/driver/launchdarklyfeature"
-	"github.com/goforj/feature/driver/openfeaturefeature"
 	"github.com/launchdarkly/go-sdk-common/v3/ldvalue"
 	"github.com/launchdarkly/go-server-sdk-evaluation/v3/ldbuilders"
 	"github.com/launchdarkly/go-server-sdk-evaluation/v3/ldmodel"
@@ -19,6 +16,9 @@ import (
 	"github.com/open-feature/go-sdk-contrib/providers/go-feature-flag/pkg"
 	"github.com/open-feature/go-sdk-contrib/providers/launchdarkly/pkg"
 	"github.com/open-feature/go-sdk/openfeature"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/launchdarklyfeature"
+	"goforj.dev/feature/driver/openfeaturefeature"
 )
 
 // contractFixture supplies the same required behavioral inventory for every driver family.

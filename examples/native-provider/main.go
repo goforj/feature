@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/feature"
-	"github.com/goforj/feature/driver/openfeaturefeature"
 	"github.com/open-feature/go-sdk/openfeature"
 	"github.com/open-feature/go-sdk/openfeature/isolated"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/openfeaturefeature"
 )
 
 // run leaves refresh and engine ownership with the application.

@@ -4,9 +4,9 @@ import (
 	"context"
 	"unicode/utf8"
 
-	"github.com/goforj/feature"
 	"github.com/launchdarkly/go-sdk-common/v3/ldcontext"
 	"github.com/launchdarkly/go-sdk-common/v3/ldvalue"
+	"goforj.dev/feature"
 )
 
 // eventClient keeps native tracking optional for custom borrowed clients.

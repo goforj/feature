@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"example.com/feature-release-smoke/internal/runtime"
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // LifecycleRegistry owns the native refresh worker for the lifetime of this App.

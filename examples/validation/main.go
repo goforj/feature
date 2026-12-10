@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // run locates a missing variant without putting definition details into ordinary error text.

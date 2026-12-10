@@ -8,7 +8,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/goforj/feature"
 	"github.com/launchdarkly/go-sdk-common/v3/ldcontext"
 	"github.com/launchdarkly/go-sdk-common/v3/ldreason"
 	"github.com/launchdarkly/go-sdk-common/v3/ldvalue"
@@ -16,6 +15,7 @@ import (
 	"github.com/launchdarkly/go-server-sdk/v7/ldcomponents"
 	"github.com/launchdarkly/go-server-sdk/v7/ldhooks"
 	"github.com/launchdarkly/go-server-sdk/v7/testhelpers/ldtestdata"
+	"goforj.dev/feature"
 )
 
 // TestTypedOfficialSDK checks actual engine values, numeric precision, and returned object ownership.

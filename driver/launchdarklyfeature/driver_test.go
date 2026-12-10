@@ -11,13 +11,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/feature"
 	"github.com/launchdarkly/go-sdk-common/v3/ldcontext"
 	"github.com/launchdarkly/go-sdk-common/v3/ldreason"
 	"github.com/launchdarkly/go-sdk-common/v3/ldvalue"
 	"github.com/launchdarkly/go-server-sdk/v7"
 	"github.com/launchdarkly/go-server-sdk/v7/ldcomponents"
 	"github.com/launchdarkly/go-server-sdk/v7/testhelpers/ldtestdata"
+	"goforj.dev/feature"
 )
 
 // TestConcurrentCloseSharesCompletion verifies every caller observes one cleanup and its stable result.

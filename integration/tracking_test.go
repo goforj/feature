@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/feature"
+	"goforj.dev/feature"
 )
 
 // TestLaunchDarklyCustomTracking proves actual custom events and metrics cross the production Relay.

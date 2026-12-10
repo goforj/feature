@@ -2,7 +2,7 @@
   "passed_tests": 172,
   "go_version": "go version go1.27.0 darwin/arm64",
   "race": true,
-  "source_fingerprint": "4454d7dc6e76e8b4fbe4df86596f894e3a116034c3e782ff50f86b7e3289167c",
+  "source_fingerprint": "2ba984ce55fac1318ed18382e3ec2ef4ad1f61f18aadcd766db66584f1416aca",
   "versions": {
     "go-feature-flag": {
       "version": "1.58.1",
