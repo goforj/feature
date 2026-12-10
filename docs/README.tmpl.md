@@ -25,18 +25,6 @@
 </p>
 <!-- goforj:navigation:end -->
 
-## Features
-
-<table>
-<thead><tr><th align="left" width="38%">Feature</th><th align="left">What you get</th></tr></thead>
-<tbody>
-<tr><td width="38%" valign="middle"><img src="docs/assets/check.svg" width="18" height="18" alt="" align="absmiddle"> Typed flags</td><td valign="middle">Boolean, string, integer, float, and object values with explicit fallbacks and ordered rules.</td></tr>
-<tr><td width="38%" valign="middle"><img src="docs/assets/rollout.svg" width="18" height="18" alt="" align="absmiddle"> Stable rollouts</td><td valign="middle">Stable percentages, named variants, weighted splits, and scheduled or progressive rules.</td></tr>
-<tr><td width="38%" valign="middle"><img src="docs/assets/snapshot.svg" width="18" height="18" alt="" align="absmiddle"> Immutable snapshots</td><td valign="middle">One captured revision for every decision in a request or job.</td></tr>
-<tr><td width="38%" valign="middle"><img src="docs/assets/refresh.svg" width="18" height="18" alt="" align="absmiddle"> Live refresh</td><td valign="middle">Publish complete valid documents; retain the last valid snapshot after failures.</td></tr>
-</tbody>
-</table>
-
 ## Quick start
 
 Enable the new checkout for pro tenants.
