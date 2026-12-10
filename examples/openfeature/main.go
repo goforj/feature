@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"os"
 
-	"goforj.dev/feature"
-	"goforj.dev/feature/driver/openfeaturefeature"
 	"github.com/open-feature/go-sdk/openfeature/isolated"
 	"github.com/open-feature/go-sdk/openfeature/memprovider"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/openfeaturefeature"
 )
 
 // run leaves provider choice outside application decisions and makes lifecycle ownership explicit.
