@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"goforj.dev/feature"
-	"goforj.dev/feature/driver/openfeaturefeature"
 	"github.com/open-feature/go-sdk-contrib/providers/go-feature-flag/pkg"
 	"github.com/testcontainers/testcontainers-go"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/openfeaturefeature"
 )
 
 // openRelay owns a real SDK provider while allowing native authentication and transport policy.

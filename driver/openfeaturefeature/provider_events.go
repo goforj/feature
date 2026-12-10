@@ -3,8 +3,8 @@ package openfeaturefeature
 import (
 	"context"
 
-	"goforj.dev/feature"
 	"github.com/open-feature/go-sdk/openfeature"
+	"goforj.dev/feature"
 )
 
 // changeSource exposes bounded native subscriptions without requiring a concrete engine.

@@ -3,9 +3,6 @@ module goforj.dev/feature/integration
 go 1.26.0
 
 require (
-	goforj.dev/feature v0.2.0
-	goforj.dev/feature/driver/launchdarklyfeature v0.2.0
-	goforj.dev/feature/driver/openfeaturefeature v0.2.0
 	github.com/launchdarkly/go-sdk-common/v3 v3.6.0
 	github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.2.0
 	github.com/launchdarkly/go-server-sdk/v7 v7.22.0
@@ -13,6 +10,9 @@ require (
 	github.com/open-feature/go-sdk-contrib/providers/go-feature-flag v1.1.3
 	github.com/open-feature/go-sdk-contrib/providers/launchdarkly v0.2.0
 	github.com/testcontainers/testcontainers-go v0.39.0
+	goforj.dev/feature v0.2.0
+	goforj.dev/feature/driver/launchdarklyfeature v0.2.0
+	goforj.dev/feature/driver/openfeaturefeature v0.2.0
 )
 
 require (

@@ -3,11 +3,11 @@ module goforj.dev/feature/examples
 go 1.26.0
 
 require (
+	github.com/launchdarkly/go-server-sdk/v7 v7.22.0
+	github.com/open-feature/go-sdk v1.20.0
 	goforj.dev/feature v0.2.0
 	goforj.dev/feature/driver/launchdarklyfeature v0.2.0
 	goforj.dev/feature/driver/openfeaturefeature v0.2.0
-	github.com/launchdarkly/go-server-sdk/v7 v7.22.0
-	github.com/open-feature/go-sdk v1.20.0
 )
 
 require (

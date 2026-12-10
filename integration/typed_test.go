@@ -7,13 +7,13 @@ import (
 	"testing"
 	"time"
 
-	"goforj.dev/feature"
-	"goforj.dev/feature/driver/launchdarklyfeature"
-	"goforj.dev/feature/driver/openfeaturefeature"
 	"github.com/launchdarkly/go-sdk-common/v3/ldvalue"
 	"github.com/launchdarkly/go-server-sdk/v7"
 	"github.com/open-feature/go-sdk-contrib/providers/go-feature-flag/pkg"
 	"github.com/open-feature/go-sdk-contrib/providers/launchdarkly/pkg"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/launchdarklyfeature"
+	"goforj.dev/feature/driver/openfeaturefeature"
 )
 
 // typedFixture keeps vendor definitions and update mechanisms outside portable assertions.

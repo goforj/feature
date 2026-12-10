@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"goforj.dev/feature"
 	"github.com/launchdarkly/go-sdk-common/v3/ldcontext"
 	"github.com/launchdarkly/go-sdk-common/v3/ldvalue"
+	"goforj.dev/feature"
 )
 
 // trackingClient records native custom event submission and controlled errors.

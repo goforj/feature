@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"goforj.dev/feature"
 	"github.com/open-feature/go-sdk/openfeature"
 	"github.com/open-feature/go-sdk/openfeature/isolated"
+	"goforj.dev/feature"
 )
 
 // nativeProviderFixture exposes actual native definitions through an ordinary SDK binding.

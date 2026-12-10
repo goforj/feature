@@ -15,9 +15,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/open-feature/go-sdk-contrib/providers/go-feature-flag/pkg"
 	"goforj.dev/feature"
 	"goforj.dev/feature/driver/openfeaturefeature"
-	"github.com/open-feature/go-sdk-contrib/providers/go-feature-flag/pkg"
 )
 
 // TestGOFeatureFlagCustomTracking verifies native collector acceptance in both actual evaluation modes.

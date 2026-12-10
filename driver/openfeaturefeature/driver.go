@@ -9,9 +9,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"goforj.dev/feature"
 	"github.com/open-feature/go-sdk/openfeature"
 	"github.com/open-feature/go-sdk/openfeature/isolated"
+	"goforj.dev/feature"
 )
 
 // Client is the SDK evaluation boundary; calling providers directly is intentionally unsupported.

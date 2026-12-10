@@ -17,8 +17,6 @@ import (
 	"testing"
 	"time"
 
-	"goforj.dev/feature"
-	"goforj.dev/feature/driver/launchdarklyfeature"
 	"github.com/launchdarkly/go-sdk-common/v3/ldvalue"
 	"github.com/launchdarkly/go-server-sdk-evaluation/v3/ldbuilders"
 	"github.com/launchdarkly/go-server-sdk-evaluation/v3/ldmodel"
@@ -28,6 +26,8 @@ import (
 	"github.com/launchdarkly/go-server-sdk/v7/testhelpers/ldservicesv2"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
+	"goforj.dev/feature"
+	"goforj.dev/feature/driver/launchdarklyfeature"
 )
 
 const (

@@ -3,8 +3,8 @@ package flagdemo
 import (
 	"net/http"
 
-	"goforj.dev/feature"
 	"github.com/goforj/web"
+	"goforj.dev/feature"
 )
 
 // Controller exposes only fake smoke decisions and classified source health on loopback.

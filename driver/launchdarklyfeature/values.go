@@ -5,10 +5,10 @@ import (
 	"encoding/json"
 	"math"
 
-	"goforj.dev/feature"
 	"github.com/launchdarkly/go-sdk-common/v3/ldcontext"
 	"github.com/launchdarkly/go-sdk-common/v3/ldreason"
 	"github.com/launchdarkly/go-sdk-common/v3/ldvalue"
+	"goforj.dev/feature"
 )
 
 // stringClient preserves native type checks and hook evidence for string flags.
