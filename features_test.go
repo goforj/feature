@@ -205,3 +205,54 @@ func TestNativeResolutionKeepsExistingContracts(t *testing.T) {
 		t.Fatal(d)
 	}
 }
+
+// TestNewMemory checks flag ownership and startup failures without a refresh loop.
+func TestNewMemory(t *testing.T) {
+	ctx := context.Background()
+	definitions := map[string]Flag{"theme": {Default: "blue"}}
+	observed := false
+	flags, err := NewMemory(ctx, definitions, WithObserver(ObserverFunc(func(context.Context, Observation) {
+		observed = true
+	})))
+	if err != nil {
+		t.Fatal(err)
+	}
+	definitions["theme"] = Flag{Default: "green"}
+	if got := flags.String(ctx, "theme", "red").Value; got != "blue" {
+		t.Fatal(got)
+	}
+	if !observed {
+		t.Fatal("missing evaluation observation")
+	}
+	if f, err := NewMemory(ctx, nil); !errors.Is(err, ErrInvalidDocument) || f != nil {
+		t.Fatal(f, err)
+	}
+	canceled, cancel := context.WithCancel(ctx)
+	cancel()
+	// Cancellation takes precedence even when validation would fail.
+	if f, err := NewMemory(canceled, nil); !errors.Is(err, context.Canceled) || f != nil {
+		t.Fatal(f, err)
+	}
+	base, stop := context.WithCancel(ctx)
+	defer stop()
+	during := &cancelAfterCheckContext{Context: base, cancel: stop}
+	if f, err := NewMemory(during, definitions); !errors.Is(err, context.Canceled) || f != nil {
+		t.Fatal(f, err)
+	}
+}
+
+// BenchmarkNewMemory measures the startup cost of a small targeted feature set.
+func BenchmarkNewMemory(b *testing.B) {
+	ctx := context.Background()
+	flags := map[string]Flag{
+		"checkout":  Default(false).When("plan", "pro", true),
+		"theme":     Default("midnight"),
+		"page-size": Default(50),
+	}
+	b.ReportAllocs()
+	for b.Loop() {
+		if _, err := NewMemory(ctx, flags); err != nil {
+			b.Fatal(err)
+		}
+	}
+}

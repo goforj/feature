@@ -12,30 +12,16 @@ import (
 // run keeps typed configuration behind the same injected feature client.
 func run() error {
 	ctx := context.Background()
-	document := feature.Document{Schema: feature.TypedSchemaVersion, Flags: map[string]feature.Flag{
+	flags, err := feature.NewMemory(ctx, map[string]feature.Flag{
 		"theme":       {Default: "classic"},
 		"page-size":   {Default: 25},
 		"sample-rate": {Default: 0.25},
 		"layout":      {Default: map[string]any{"columns": 2}},
 		"menu":        {Default: []any{"home", "billing"}},
-	}}
-	encoded, err := feature.Encode(document)
+	})
 	if err != nil {
 		return err
 	}
-	document, err = feature.Decode(encoded)
-	if err != nil {
-		return err
-	}
-	source, err := feature.NewMemorySource(document)
-	if err != nil {
-		return err
-	}
-	engine, err := feature.Open(ctx, source)
-	if err != nil {
-		return err
-	}
-	flags := feature.New(engine)
 	// snippet:start typed-values
 	fmt.Println("Theme:", flags.String(ctx, "theme", "classic").Value)
 	// Theme: classic

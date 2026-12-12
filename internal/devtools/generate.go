@@ -49,6 +49,9 @@ func Entries() []Entry {
 		{"OpenFeature", "openfeaturefeature.Open", "openfeature-owned", "openfeature"},
 		{"OpenFeature", "openfeaturefeature.New", "openfeature-borrowed", "openfeature"},
 		{"OpenFeature", "openfeaturefeature.NewProvider", "native-provider", "native-provider"},
+		{"Construction", "Default", "memory", "quickstart"},
+		{"Construction", "Flag.When", "memory", "quickstart"},
+		{"Construction", "NewMemory", "memory", "quickstart"},
 		{"Construction", "NewMemorySource", "construction", "quickstart"},
 		{"Construction", "Open", "construction", "quickstart"},
 		{"Native compatibility", "Enabled", "enabled", "quickstart"},
@@ -311,6 +314,10 @@ func Generate(root string) error {
 	if err != nil {
 		return err
 	}
+	memory, err := Snippet(root, "quickstart", "memory")
+	if err != nil {
+		return err
+	}
 	construction, err := Snippet(root, "quickstart", "construction")
 	if err != nil {
 		return err
@@ -327,7 +334,7 @@ func Generate(root string) error {
 	if err != nil {
 		return err
 	}
-	readme := strings.NewReplacer("{{VERSION}}", releaseVersion, "{{QUICKSTART}}", construction+"\n\n"+values, "{{QUICKSTART_TYPED}}", typed, "{{QUICKSTART_REFRESH}}", refresh, "{{INDEX}}", strings.TrimSuffix(table.String(), "\n"), "{{EXAMPLES}}", strings.Join(examples, "\n\n")).Replace(string(template))
+	readme := strings.NewReplacer("{{VERSION}}", releaseVersion, "{{QUICKSTART}}", memory+"\n\n"+values, "{{QUICKSTART_TYPED}}", typed, "{{QUICKSTART_REFRESH}}", construction+"\n"+refresh, "{{INDEX}}", strings.TrimSuffix(table.String(), "\n"), "{{EXAMPLES}}", strings.Join(examples, "\n\n")).Replace(string(template))
 	if strings.Contains(readme, "{{") {
 		return errors.New("unresolved template marker")
 	}

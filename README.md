@@ -27,27 +27,18 @@
 
 ## Quick start
 
-Enable the new checkout for pro tenants.
+Enable the new checkout for pro tenants. Each `When` checks one string attribute. The first matching rule wins. Other tenants get the default.
 
 ```go
-// Keep this flag local to the process for the demo.
 ctx := context.Background()
-document := feature.Document{
-	Schema: feature.TypedSchemaVersion,
-	Flags: map[string]feature.Flag{
-		"checkout-v2": {
-			Default: false,
-			Rules: []feature.Rule{
-				{Attributes: map[string]string{"plan": "pro"}, Value: true},
-			},
-		},
-	},
+definitions := map[string]feature.Flag{
+	"checkout-v2": feature.Default(false).When("plan", "pro", true),
+	"theme":       {Default: "midnight"},
+	"page-size":   {Default: 50},
+	"sample-rate": {Default: 0.25},
+	"layout":      {Default: map[string]any{"columns": 3}},
 }
-source, err := feature.NewMemorySource(document)
-if err != nil {
-	return err
-}
-engine, err := feature.Open(ctx, source)
+features, err := feature.NewMemory(ctx, definitions)
 if err != nil {
 	return err
 }
@@ -57,7 +48,6 @@ target := feature.Target{
 	Key:        "tenant:acme",
 	Attributes: map[string]any{"plan": "pro"},
 }
-features := feature.New(engine)
 flags := features.For(target)
 fmt.Println("New checkout:", flags.Enabled(ctx, "checkout-v2"))
 // New checkout: true
@@ -65,21 +55,9 @@ fmt.Println("New checkout:", flags.Enabled(ctx, "checkout-v2"))
 
 ### Read typed settings
 
-Continue with the same scope. Every typed read takes an explicit fallback.
+Read settings for the same tenant. Each call supplies a fallback for a missing flag or a type mismatch.
 
 ```go
-// Add typed settings to the same document and load the updated revision.
-document.Flags["theme"] = feature.Flag{Default: "midnight"}
-document.Flags["page-size"] = feature.Flag{Default: 50}
-document.Flags["sample-rate"] = feature.Flag{Default: 0.25}
-document.Flags["layout"] = feature.Flag{Default: map[string]any{"columns": 3}}
-if err := source.Replace(document); err != nil {
-	return err
-}
-if err := engine.Refresh(ctx); err != nil {
-	return err
-}
-
 fmt.Println("Theme:", flags.String(ctx, "theme", "classic").Value)
 // Theme: midnight
 
@@ -99,15 +77,27 @@ fmt.Println("Columns:", layout.Value.Columns)
 
 ### Keep one revision for a request
 
-Change the theme in the same process. New decisions adopt the update. A captured request keeps its original revision.
+To change flags while the application runs, open a refreshable source with the same definitions. Capture a snapshot before changing the theme. The current request keeps its theme after the refresh.
 
 ```go
+document := feature.Document{Schema: feature.TypedSchemaVersion, Flags: definitions}
+source, err := feature.NewMemorySource(document)
+if err != nil {
+	return err
+}
+engine, err := feature.Open(ctx, source)
+if err != nil {
+	return err
+}
+features = feature.New(engine)
+flags = features.For(target)
+
 snapshot, err := features.Snapshot()
 if err != nil {
 	return err
 }
 request := snapshot.For(target)
-document.Flags["theme"] = feature.Flag{Default: "sunrise"}
+document.Flags["theme"] = feature.Default("sunrise")
 if err := source.Replace(document); err != nil {
 	return err
 }
@@ -201,7 +191,7 @@ Replace `quickstart` with any [example directory](examples).
 | **HTTP** | [NewHTTPSource](#api-newhttpsource) · [NewHTTPExporter](#api-newhttpexporter) · [WithNotifier](#api-withnotifier) |
 | **LaunchDarkly** | [launchdarklyfeature.New](#api-launchdarklyfeature.new) · [launchdarklyfeature.Open](#api-launchdarklyfeature.open) |
 | **OpenFeature** | [openfeaturefeature.Open](#api-openfeaturefeature.open) · [openfeaturefeature.New](#api-openfeaturefeature.new) · [openfeaturefeature.NewProvider](#api-openfeaturefeature.newprovider) |
-| **Construction** | [NewMemorySource](#api-newmemorysource) · [Open](#api-open) |
+| **Construction** | [Default](#api-default) · [Flag.When](#api-flag.when) · [NewMemory](#api-newmemory) · [NewMemorySource](#api-newmemorysource) · [Open](#api-open) |
 | **Native compatibility** | [Enabled](#api-enabled) · [Evaluate](#api-evaluate) |
 | **Consistency** | [Features.Snapshot](#api-features.snapshot) |
 | **Sources** | [Decode](#api-decode) · [NewFileSource](#api-newfilesource) |
@@ -603,6 +593,35 @@ fmt.Println("OpenFeature theme:", theme)
 
 ## Construction
 
+<a id="api-default"></a>
+
+<a id="api-flag.when"></a>
+
+<a id="api-newmemory"></a>
+
+### Default · Flag.When · NewMemory
+
+Default starts a flag with the value to return when no rule matches. NewMemory and Validate check that rule values match the default's type.
+
+When appends an exact string match to a copy of the flag. The first matching rule wins. Use one Rule with multiple Attributes to require all of them.
+
+NewMemory creates local features from a private copy of typed flag definitions. Use NewMemorySource and Open when you need to refresh flags at runtime.
+
+```go
+ctx := context.Background()
+definitions := map[string]feature.Flag{
+	"checkout-v2": feature.Default(false).When("plan", "pro", true),
+	"theme":       {Default: "midnight"},
+	"page-size":   {Default: 50},
+	"sample-rate": {Default: 0.25},
+	"layout":      {Default: map[string]any{"columns": 3}},
+}
+features, err := feature.NewMemory(ctx, definitions)
+if err != nil {
+	return err
+}
+```
+
 <a id="api-newmemorysource"></a>
 
 <a id="api-open"></a>
@@ -614,19 +633,7 @@ NewMemorySource validates and copies a document without starting background work
 Open loads and validates the initial document synchronously without starting workers.
 
 ```go
-// Keep this flag local to the process for the demo.
-ctx := context.Background()
-document := feature.Document{
-	Schema: feature.TypedSchemaVersion,
-	Flags: map[string]feature.Flag{
-		"checkout-v2": {
-			Default: false,
-			Rules: []feature.Rule{
-				{Attributes: map[string]string{"plan": "pro"}, Value: true},
-			},
-		},
-	},
-}
+document := feature.Document{Schema: feature.TypedSchemaVersion, Flags: definitions}
 source, err := feature.NewMemorySource(document)
 if err != nil {
 	return err

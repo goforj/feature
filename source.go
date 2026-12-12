@@ -6,15 +6,14 @@ import (
 	"encoding/json"
 	"io"
 	"os"
-	"sync"
+	"sync/atomic"
 	"time"
 	"unicode/utf8"
 )
 
 // MemorySource owns a validated document for tests and embedded applications.
 type MemorySource struct {
-	mu       sync.RWMutex
-	document Document
+	state atomic.Pointer[compiled]
 }
 
 // NewMemorySource validates and copies a document without starting background work.
@@ -23,7 +22,9 @@ func NewMemorySource(doc Document) (*MemorySource, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &MemorySource{document: state.document}, nil
+	source := &MemorySource{}
+	source.state.Store(state)
+	return source, nil
 }
 
 // Replace validates a complete replacement without changing any client's snapshot.
@@ -33,9 +34,7 @@ func (s *MemorySource) Replace(doc Document) error {
 	if err != nil {
 		return err
 	}
-	s.mu.Lock()
-	s.document = state.document
-	s.mu.Unlock()
+	s.state.Store(state)
 	return nil
 }
 
@@ -44,9 +43,11 @@ func (s *MemorySource) Load(ctx context.Context) (Document, error) {
 	if err := ctx.Err(); err != nil {
 		return Document{}, err
 	}
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	return cloneDocument(s.document), nil
+	state := s.state.Load()
+	if state == nil {
+		return cloneDocument(Document{}), nil
+	}
+	return cloneDocument(state.document), nil
 }
 
 // FileSource reads a bounded JSON document from a regular file or regular-file symlink.

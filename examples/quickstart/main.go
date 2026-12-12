@@ -11,29 +11,20 @@ import (
 
 // run changes a live setting while a captured request retains its original decision.
 func run() error {
-	// snippet:start construction
-	// Keep this flag local to the process for the demo.
+	// snippet:start memory
 	ctx := context.Background()
-	document := feature.Document{
-		Schema: feature.TypedSchemaVersion,
-		Flags: map[string]feature.Flag{
-			"checkout-v2": {
-				Default: false,
-				Rules: []feature.Rule{
-					{Attributes: map[string]string{"plan": "pro"}, Value: true},
-				},
-			},
-		},
+	definitions := map[string]feature.Flag{
+		"checkout-v2": feature.Default(false).When("plan", "pro", true),
+		"theme":       {Default: "midnight"},
+		"page-size":   {Default: 50},
+		"sample-rate": {Default: 0.25},
+		"layout":      {Default: map[string]any{"columns": 3}},
 	}
-	source, err := feature.NewMemorySource(document)
+	features, err := feature.NewMemory(ctx, definitions)
 	if err != nil {
 		return err
 	}
-	engine, err := feature.Open(ctx, source)
-	if err != nil {
-		return err
-	}
-	// snippet:end construction
+	// snippet:end memory
 
 	// snippet:start quickstart-values
 	// Evaluate checkout for one tenant and plan.
@@ -41,7 +32,6 @@ func run() error {
 		Key:        "tenant:acme",
 		Attributes: map[string]any{"plan": "pro"},
 	}
-	features := feature.New(engine)
 	flags := features.For(target)
 	fmt.Println("New checkout:", flags.Enabled(ctx, "checkout-v2"))
 	// New checkout: true
@@ -49,18 +39,6 @@ func run() error {
 	// snippet:end quickstart-values
 
 	// snippet:start quickstart-typed
-	// Add typed settings to the same document and load the updated revision.
-	document.Flags["theme"] = feature.Flag{Default: "midnight"}
-	document.Flags["page-size"] = feature.Flag{Default: 50}
-	document.Flags["sample-rate"] = feature.Flag{Default: 0.25}
-	document.Flags["layout"] = feature.Flag{Default: map[string]any{"columns": 3}}
-	if err := source.Replace(document); err != nil {
-		return err
-	}
-	if err := engine.Refresh(ctx); err != nil {
-		return err
-	}
-
 	fmt.Println("Theme:", flags.String(ctx, "theme", "classic").Value)
 	// Theme: midnight
 
@@ -78,13 +56,27 @@ func run() error {
 	// Columns: 3
 	// snippet:end quickstart-typed
 
+	// snippet:start construction
+	document := feature.Document{Schema: feature.TypedSchemaVersion, Flags: definitions}
+	source, err := feature.NewMemorySource(document)
+	if err != nil {
+		return err
+	}
+	engine, err := feature.Open(ctx, source)
+	if err != nil {
+		return err
+	}
+	// snippet:end construction
 	// snippet:start quickstart-refresh
+	features = feature.New(engine)
+	flags = features.For(target)
+
 	snapshot, err := features.Snapshot()
 	if err != nil {
 		return err
 	}
 	request := snapshot.For(target)
-	document.Flags["theme"] = feature.Flag{Default: "sunrise"}
+	document.Flags["theme"] = feature.Default("sunrise")
 	if err := source.Replace(document); err != nil {
 		return err
 	}

@@ -27,7 +27,7 @@
 
 ## Quick start
 
-Enable the new checkout for pro tenants.
+Enable the new checkout for pro tenants. Each `When` checks one string attribute. The first matching rule wins. Other tenants get the default.
 
 ```go
 {{QUICKSTART}}
@@ -35,7 +35,7 @@ Enable the new checkout for pro tenants.
 
 ### Read typed settings
 
-Continue with the same scope. Every typed read takes an explicit fallback.
+Read settings for the same tenant. Each call supplies a fallback for a missing flag or a type mismatch.
 
 ```go
 {{QUICKSTART_TYPED}}
@@ -43,7 +43,7 @@ Continue with the same scope. Every typed read takes an explicit fallback.
 
 ### Keep one revision for a request
 
-Change the theme in the same process. New decisions adopt the update. A captured request keeps its original revision.
+To change flags while the application runs, open a refreshable source with the same definitions. Capture a snapshot before changing the theme. The current request keeps its theme after the refresh.
 
 ```go
 {{QUICKSTART_REFRESH}}

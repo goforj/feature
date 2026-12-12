@@ -184,3 +184,53 @@ func TestCompileBudgetAcrossFlags(t *testing.T) {
 		}
 	}
 }
+
+// TestWhenPreservesRuleOrder checks the stored representation and first-match behavior.
+func TestWhenPreservesRuleOrder(t *testing.T) {
+	flag := Default("basic").When("plan", "pro", "paid").When("region", "eu", "local")
+	literal := Flag{Default: "basic", Rules: []Rule{
+		{Attributes: map[string]string{"plan": "pro"}, Value: "paid"},
+		{Attributes: map[string]string{"region": "eu"}, Value: "local"},
+	}}
+	doc := Document{Schema: TypedSchemaVersion, Flags: map[string]Flag{"theme": literal}}
+	want, err := Encode(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc.Flags["theme"] = flag
+	if got, err := Encode(doc); err != nil || string(got) != string(want) {
+		t.Fatal(string(got), err)
+	}
+	ctx := context.Background()
+	flags, err := NewMemory(ctx, doc.Flags)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct{ plan, region, want string }{
+		{"pro", "eu", "paid"}, {"free", "eu", "local"}, {"free", "us", "basic"},
+	} {
+		scope := flags.For(Target{Key: "tenant", Attributes: map[string]any{"plan": tc.plan, "region": tc.region}})
+		if got := scope.String(ctx, "theme", "fallback"); got.Err != nil || got.Value != tc.want {
+			t.Fatal(tc, got)
+		}
+	}
+}
+
+// TestWhenBranches protects flags derived from a shared slice with spare capacity.
+func TestWhenBranches(t *testing.T) {
+	base := Flag{Default: false, Rules: make([]Rule, 0, 2)}
+	first := base.When("plan", "pro", true)
+	second := base.When("plan", "trial", true)
+	if len(base.Rules) != 0 || first.Rules[0].Attributes["plan"] != "pro" || second.Rules[0].Attributes["plan"] != "trial" {
+		t.Fatal(base, first, second)
+	}
+}
+
+// TestWhenRejectsInvalidRules keeps invalid declarations on the normal validation path.
+func TestWhenRejectsInvalidRules(t *testing.T) {
+	for _, flag := range []Flag{Default(false).When("", "pro", true), Default(false).When("plan", "pro", "yes")} {
+		if _, err := NewMemory(context.Background(), map[string]Flag{"checkout": flag}); !errors.Is(err, ErrInvalidDocument) {
+			t.Fatal(err)
+		}
+	}
+}
