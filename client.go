@@ -77,6 +77,26 @@ func (c *Client) Evaluate(ctx context.Context, key string, fallback bool, subjec
 	return decision
 }
 
+// loadCompiled reuses immutable revisions only for the native memory source.
+// Wrappers must still run their own Load policy and return untrusted input.
+func loadCompiled(ctx context.Context, source Source) (*compiled, error) {
+	if memory, ok := source.(*MemorySource); ok {
+		state := memory.state.Load()
+		if state == nil {
+			return nil, ErrInvalidDocument
+		}
+		return state, nil
+	}
+	doc, err := source.Load(ctx)
+	if err != nil {
+		if errors.Is(err, ErrInvalidDocument) {
+			return nil, ErrInvalidDocument
+		}
+		return nil, ErrSource
+	}
+	return compile(doc)
+}
+
 // Refresh serializes loads and atomically publishes only complete valid documents.
 // Source failures are redacted; context errors and document errors stay classified.
 func (c *Client) Refresh(ctx context.Context) error {
@@ -95,24 +115,12 @@ func (c *Client) Refresh(ctx context.Context) error {
 	}
 	attempt := time.Now()
 	previous := c.state.Load()
-	doc, err := c.source.Load(ctx)
-	if err != nil {
-		if errors.Is(err, ErrInvalidDocument) {
-			err = ErrInvalidDocument
-		} else {
-			err = ErrSource
-		}
-	} else {
-		var next *compiled
-		next, err = compile(doc)
-		if err == nil {
-			if err = ctx.Err(); err == nil {
-				c.state.Store(next)
-			}
-		}
+	next, err := loadCompiled(ctx, c.source)
+	if canceled := ctx.Err(); canceled != nil {
+		err = canceled
 	}
-	if err != nil && ctx.Err() != nil {
-		err = ctx.Err()
+	if err == nil {
+		c.state.Store(next)
 	}
 	c.mu.Lock()
 	previousError := c.status.LastError
@@ -123,7 +131,7 @@ func (c *Client) Refresh(ctx context.Context) error {
 		c.status.Revision = c.state.Load().revision
 	}
 	c.mu.Unlock()
-	next := c.state.Load()
+	next = c.state.Load()
 	if previous == nil || previous.revision != next.revision || previousError != err {
 		change := Change{Err: err}
 		if previous != nil {

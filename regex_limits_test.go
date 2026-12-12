@@ -144,7 +144,7 @@ func TestPatternBudgetSourceRejection(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	cached := memory.document.Flags["test"].Rules[0].Conditions[0].pattern
+	cached := memory.state.Load().document.Flags["test"].Rules[0].Conditions[0].pattern
 	if loaded.Flags["test"].Rules[0].Conditions[0].pattern != cached {
 		t.Fatal("immutable regexp was recompiled")
 	}

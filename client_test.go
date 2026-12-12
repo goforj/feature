@@ -305,3 +305,44 @@ func TestConcurrentPublication(t *testing.T) {
 	}
 	wg.Wait()
 }
+
+// TestMemoryRevisionSharing checks that refresh publishes a complete immutable revision per client.
+func TestMemoryRevisionSharing(t *testing.T) {
+	ctx := context.Background()
+	first, source := openMemory(t)
+	second, err := Open(ctx, source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	old := first.Snapshot()
+	if old.state != source.state.Load() || old.state != second.Snapshot().state {
+		t.Fatal("recompiled memory revision")
+	}
+	if err := source.Replace(Document{Schema: SchemaVersion, Flags: map[string]Flag{}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := first.Refresh(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if first.Snapshot().state != source.state.Load() || old.state != second.Snapshot().state || first.Snapshot().state == old.state {
+		t.Fatal("refresh changed a borrowed snapshot or another client")
+	}
+}
+
+// TestEmptyMemorySource preserves the zero value's load behavior before its first replacement.
+func TestEmptyMemorySource(t *testing.T) {
+	ctx := context.Background()
+	var source MemorySource
+	if doc, err := source.Load(ctx); err != nil || doc.Schema != 0 || doc.Flags == nil || len(doc.Flags) != 0 {
+		t.Fatal(doc, err)
+	}
+	if _, err := Open(ctx, &source); !errors.Is(err, ErrInvalidDocument) {
+		t.Fatal(err)
+	}
+	if err := source.Replace(sampleDocument()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Open(ctx, &source); err != nil {
+		t.Fatal(err)
+	}
+}

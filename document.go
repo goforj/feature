@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"slices"
 	"time"
 	"unicode/utf8"
 )
@@ -67,6 +68,20 @@ type Flag struct {
 	Variants       map[string]any `json:"variants,omitempty"`
 	DefaultVariant string         `json:"default_variant,omitempty"`
 	OffVariant     string         `json:"off_variant,omitempty"`
+}
+
+// Default starts a flag with the value to return when no rule matches.
+// NewMemory and Validate check that rule values match the default's type.
+func Default(value any) Flag {
+	return Flag{Default: value}
+}
+
+// When appends an exact string match to a copy of the flag. The first matching
+// rule wins. Use one Rule with multiple Attributes to require all of them.
+func (f Flag) When(attribute, match string, value any) Flag {
+	// Independent branches of the same flag must never overwrite each other's rules.
+	f.Rules = append(slices.Clip(f.Rules), Rule{Attributes: map[string]string{attribute: match}, Value: value})
+	return f
 }
 
 // Rule returns a value of its flag's type when every supplied condition matches.

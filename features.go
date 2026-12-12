@@ -162,6 +162,23 @@ type Features struct {
 	tracker   Tracker
 }
 
+// NewMemory creates local features from a private copy of typed flag definitions.
+// Use NewMemorySource and Open when you need to refresh flags at runtime.
+func NewMemory(ctx context.Context, flags map[string]Flag, options ...Option) (*Features, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	source, err := NewMemorySource(Document{Schema: TypedSchemaVersion, Flags: flags})
+	if err != nil {
+		return nil, err
+	}
+	client, err := Open(ctx, source)
+	if err != nil {
+		return nil, err
+	}
+	return New(client, options...), nil
+}
+
 // New wraps an initialized evaluator without I/O, global registration, or workers.
 func New(evaluator Evaluator, options ...Option) *Features {
 	config := featuresConfig{}
