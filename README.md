@@ -168,27 +168,17 @@ Every runtime module requires exact 100% unit statement coverage. The separate [
 
 ## Runnable examples
 
-Run from the repository root:
+Run the [quick start](examples/quickstart/main.go) from the repository root to see how a tenant's flags change after a refresh.
 
 ```sh
-go -C examples run ./quickstart   # Typed flags, tenant targeting, live updates, and snapshots.
-go -C examples run ./portable     # Portable checks and typed request targeting.
-go -C examples run ./typed        # Typed flags, application structs, arrays, and fallbacks.
-go -C examples run ./validation   # Definition paths and safe authoring diagnostics.
-go -C examples run ./rules        # Typed targeting, variants, weighted splits, and timed rollouts.
-go -C examples run ./events       # Observability, tracking, and change subscriptions.
-go -C examples run ./http         # HTTP configuration and webhook delivery.
-go -C examples run ./native-provider # Native engine through an ordinary OpenFeature SDK.
-go -C examples run ./targeting    # Attributes and stable percentage rollout.
-go -C examples run ./refresh      # File replacement and request snapshots.
-go -C examples run ./polling      # Owned, cancellable refresh loop.
-go -C examples run ./launchdarkly # Borrowed and owned SDK adapters, offline data.
-go -C examples run ./openfeature  # Borrowed and owned SDKs, memory provider.
+go -C examples/quickstart run .
 ```
 
-Tests execute every listed program and verify its output. [Browse the complete examples](examples), including [application structs and arrays](examples/typed/main.go), [definition validation](examples/validation/main.go), [variants, splits, and timed rollouts](examples/rules/main.go), and the [quick start](examples/quickstart/main.go).
+Replace `quickstart` with any [example directory](examples).
 
-The [portable example](examples/portable/main.go) shows the application-facing Features API. Native Client retains explicit source refresh and snapshot operations; Features borrows any Evaluator and provides short checks and owned targeting scopes.
+- Define [typed values](examples/typed/main.go), [validate flags](examples/validation/main.go), and configure [targeting](examples/targeting/main.go) or [rollout rules](examples/rules/main.go).
+- [Refresh a file](examples/refresh/main.go), [poll for changes](examples/polling/main.go), or [subscribe to events](examples/events/main.go). The [HTTP example](examples/http/main.go) covers remote configuration and webhooks.
+- Try [portable checks](examples/portable/main.go) with [LaunchDarkly](examples/launchdarkly/main.go) or [OpenFeature](examples/openfeature/main.go), or [use the native engine as an OpenFeature provider](examples/native-provider/main.go).
 
 ## How it works
 
