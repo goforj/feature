@@ -9,7 +9,7 @@
   <a href="LICENSE"><img src="docs/assets/license.svg" alt="MIT license"></a>
   <a href="https://go.dev"><img src="docs/assets/go.svg" alt="Go 1.24 or newer"></a>
   <!-- goforj:release-badges:start -->
-<img src="docs/assets/status.svg?v=version-label" alt="Version v0.1.0">
+<img src="docs/assets/status.svg?v=version-label" alt="Version v0.3.0">
   <a href="https://github.com/goforj/feature/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgoforj%2Ffeature%2Frelease-badges%2Frelease.json&amp;query=%24.count&amp;label=releases&amp;color=blue" alt="Published GitHub release count"></a>
 <!-- goforj:release-badges:end -->
   <img src="docs/assets/unit.svg" alt="Executed unit tests">

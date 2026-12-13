@@ -10,9 +10,9 @@ require (
 	github.com/open-feature/go-sdk-contrib/providers/go-feature-flag v1.1.3
 	github.com/open-feature/go-sdk-contrib/providers/launchdarkly v0.2.0
 	github.com/testcontainers/testcontainers-go v0.39.0
-	goforj.dev/feature v0.2.0
-	goforj.dev/feature/driver/launchdarklyfeature v0.2.0
-	goforj.dev/feature/driver/openfeaturefeature v0.2.0
+	goforj.dev/feature v0.3.0
+	goforj.dev/feature/driver/launchdarklyfeature v0.3.0
+	goforj.dev/feature/driver/openfeaturefeature v0.3.0
 )
 
 require (
