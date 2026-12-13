@@ -5,7 +5,7 @@ go 1.25.0
 require (
 	github.com/launchdarkly/go-sdk-common/v3 v3.6.0
 	github.com/launchdarkly/go-server-sdk/v7 v7.22.0
-	goforj.dev/feature v0.2.0
+	goforj.dev/feature v0.3.0
 )
 
 require (
